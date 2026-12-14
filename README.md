@@ -330,3 +330,101 @@ See `naming.html` for a full example.
 ## License
 
 The source code is released under the MIT License. See `licenses.html` for details.
+
+
+---
+
+## Team Workflow (2 Members)
+
+This project uses Git. Follow these steps so both members can work together without breaking the live site.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/momm.git
+cd momm
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start local server
+
+```bash
+npm start
+```
+
+Open [http://localhost:8080](http://localhost:8080).
+
+### 4. Work on your own branch
+
+Never commit directly to `main`. Create a feature branch first.
+
+```bash
+# Pull latest changes before starting
+git pull origin main
+
+# Create your branch
+git checkout -b feature/your-name-task-name
+
+# Example:
+git checkout -b feature/aman-footer-gap-fix
+```
+
+### 5. Make changes, commit, and push
+
+```bash
+git add .
+git commit -m "fix: footer bottom gap on mobile"
+git push origin feature/aman-footer-gap-fix
+```
+
+### 6. Create a Pull Request (PR)
+
+1. Open GitHub repository in browser.
+2. Click **Compare & pull request**.
+3. Write what you changed.
+4. Ask the other member to review.
+5. After approval, click **Merge pull request**.
+
+Once merged, the live site will auto-deploy via GitHub Pages.
+
+### 7. Live link
+
+After first deploy, the site will be available at:
+
+```
+https://YOUR_USERNAME.github.io/momm/
+```
+
+### 8. File ownership (suggested split)
+
+| Member | Focus area | Files |
+|--------|-----------|-------|
+| Member A | Header, navigation, hero, CSS tokens | `index.html` (header/hero), `styles/momm.css`, `scripts/nav.js`, `scripts/lenis.js` |
+| Member B | Footer, QA scripts, body sections | `index.html` (footer/body), `footer-inspect.mjs`, `qa-footer.mjs`, `verify-footer.mjs`, `verify-inline-video.mjs` |
+
+Avoid editing the same file at the same time. If you must, communicate first and merge `main` into your branch often.
+
+### 9. Important rules
+
+- Always pull `main` before starting new work: `git pull origin main`
+- Never force push: `git push --force` mat use karo
+- Always test locally (`npm start`) before creating PR
+- Keep QA scripts in the project root or `scripts/qa/` folder
+- Only `.html`, `.css`, `.js`, `.mjs`, images, and docs should be committed
+- Temporary screenshots and logs are ignored by `.gitignore`
+
+### 10. If you get a merge conflict
+
+```bash
+git pull origin main
+# Fix conflicts in the file
+# Then:
+git add .
+git commit -m "merge: resolved conflict"
+git push origin feature/your-branch
+```
