@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Generated screenshots / temp files
+*.png
+*.jpg
+*.jpeg
+screenshot-*.png
+footer-*.png
+hero-check*.png
+instagram-*.png
+marquee-frame-*.png
+smooth-scroll-verify.png
+
+# Temp / old backup files
+temp_*
+*.tmp
+*.bak
+
+temp_old_footer.txt
+temp_old_footer.html
+temp-footer-check.mjs
+temp-check.js
+server.log
+
+# Scripts only for local QA (optional — keep if needed)
+# qa-footer.mjs
+# verify-footer.mjs
+# verify-inline-video.mjs

@@ -1,0 +1,25 @@
+{
+  "name": "momm",
+  "version": "1.0.0",
+  "description": "A drop-in HTML/CSS starter packaged as Momm, inspired by the Finsweet Client-First methodology.",
+  "scripts": {
+    "start": "node serve.js",
+    "serve": "node serve.js"
+  },
+  "keywords": [
+    "momm",
+    "client-first",
+    "finsweet",
+    "html",
+    "css",
+    "starter",
+    "style-guide",
+    "webflow"
+  ],
+  "license": "MIT",
+  "author": "Momm",
+  "devDependencies": {
+    "jszip": "^3.10.2",
+    "playwright": "^1.66.0"
+  }
+}

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Momm — Home</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="styles/momm.css?v=3">
+  <link rel="stylesheet" href="styles/style-guide.css?v=3">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="nav">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="nav_layout">
+            <a href="index.html" class="nav_logo" aria-label="Momm home">
+              <svg width="85" height="18" viewBox="0 0 85 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21.1641 17.0273H13.8164V16.1953C14.082 16.1875 14.4219 16.1602 14.8359 16.1133C15.2578 16.0664 15.5469 16 15.7031 15.9141C15.9453 15.7656 16.1211 15.5977 16.2305 15.4102C16.3477 15.2148 16.4062 14.9727 16.4062 14.6836V2.58984H16.2305L10.5586 16.7578H9.97266L4.57031 2.29688H4.41797V12.2227C4.41797 13.1836 4.47656 13.9141 4.59375 14.4141C4.71875 14.9141 4.90625 15.2734 5.15625 15.4922C5.32812 15.6562 5.68359 15.8125 6.22266 15.9609C6.76172 16.1094 7.11328 16.1875 7.27734 16.1953V17.0273H0.5625V16.1953C0.914062 16.1641 1.28125 16.1055 1.66406 16.0195C2.05469 15.9336 2.35547 15.8047 2.56641 15.6328C2.83984 15.4141 3.02734 15.0781 3.12891 14.625C3.23047 14.1719 3.28125 13.4141 3.28125 12.3516V3.84375C3.28125 3.35156 3.22266 2.94922 3.10547 2.63672C2.98828 2.32422 2.82031 2.07031 2.60156 1.875C2.35938 1.66406 2.0625 1.50781 1.71094 1.40625C1.35938 1.30469 1.01172 1.24609 0.667969 1.23047V0.398438H6.33984L11.0977 12.8672L15.1641 2.4375C15.3125 2.05469 15.4375 1.65625 15.5391 1.24219C15.6484 0.820312 15.707 0.539062 15.7148 0.398438H21.1406V1.23047C20.9219 1.23828 20.6406 1.27344 20.2969 1.33594C19.9609 1.39844 19.7148 1.45703 19.5586 1.51172C19.293 1.60547 19.1133 1.76172 19.0195 1.98047C18.9258 2.19922 18.8789 2.4375 18.8789 2.69531V14.6836C18.8789 14.957 18.9258 15.1875 19.0195 15.375C19.1133 15.5625 19.293 15.7266 19.5586 15.8672C19.6992 15.9453 19.9492 16.0195 20.3086 16.0898C20.668 16.1523 20.9531 16.1875 21.1641 16.1953V17.0273ZM36.8438 2.36719C37.5781 3.13281 38.1523 4.05859 38.5664 5.14453C38.9805 6.22266 39.1875 7.41797 39.1875 8.73047C39.1875 10.0508 38.9766 11.25 38.5547 12.3281C38.1328 13.4062 37.5469 14.3242 36.7969 15.082C36.0703 15.832 35.2266 16.4102 34.2656 16.8164C33.3047 17.2227 32.2812 17.4258 31.1953 17.4258C30.0391 17.4258 28.9688 17.2109 27.9844 16.7812C27.0078 16.3438 26.168 15.7383 25.4648 14.9648C24.7617 14.207 24.207 13.2891 23.8008 12.2109C23.4023 11.125 23.2031 9.96484 23.2031 8.73047C23.2031 7.37891 23.4141 6.17578 23.8359 5.12109C24.2578 4.05859 24.8398 3.14062 25.582 2.36719C26.3164 1.60156 27.168 1.01562 28.1367 0.609375C29.1133 0.203125 30.1328 0 31.1953 0C32.2969 0 33.3359 0.207031 34.3125 0.621094C35.2891 1.03516 36.1328 1.61719 36.8438 2.36719ZM35.0977 14.1562C35.5352 13.4453 35.8516 12.6406 36.0469 11.7422C36.25 10.8438 36.3516 9.83984 36.3516 8.73047C36.3516 7.58984 36.2383 6.54297 36.0117 5.58984C35.793 4.63672 35.4688 3.82422 35.0391 3.15234C34.6094 2.48828 34.0703 1.97266 33.4219 1.60547C32.7734 1.23047 32.0312 1.04297 31.1953 1.04297C30.2578 1.04297 29.4609 1.25781 28.8047 1.6875C28.1484 2.11719 27.6133 2.69141 27.1992 3.41016C26.8086 4.09766 26.5156 4.90234 26.3203 5.82422C26.1328 6.74609 26.0391 7.71484 26.0391 8.73047C26.0391 9.85547 26.1406 10.8711 26.3438 11.7773C26.5469 12.6836 26.8672 13.4883 27.3047 14.1914C27.7266 14.8789 28.2578 15.418 28.8984 15.8086C29.5391 16.1914 30.3047 16.3828 31.1953 16.3828C32.0312 16.3828 32.7852 16.1875 33.457 15.7969C34.1289 15.4062 34.6758 14.8594 35.0977 14.1562ZM61.2891 17.0273H53.9414V16.1953C54.207 16.1875 54.5469 16.1602 54.9609 16.1133C55.3828 16.0664 55.6719 16 55.8281 15.9141C56.0703 15.7656 56.2461 15.5977 56.3555 15.4102C56.4727 15.2148 56.5312 14.9727 56.5312 14.6836V2.58984H56.3555L50.6836 16.7578H50.0977L44.6953 2.29688H44.543V12.2227C44.543 13.1836 44.6016 13.9141 44.7188 14.4141C44.8438 14.9141 45.0312 15.2734 45.2812 15.4922C45.4531 15.6562 45.8086 15.8125 46.3477 15.9609C46.8867 16.1094 47.2383 16.1875 47.4023 16.1953V17.0273H40.6875V16.1953C41.0391 16.1641 41.4062 16.1055 41.7891 16.0195C42.1797 15.9336 42.4805 15.8047 42.6914 15.6328C42.9648 15.4141 43.1523 15.0781 43.2539 14.625C43.3555 14.1719 43.4062 13.4141 43.4062 12.3516V3.84375C43.4062 3.35156 43.3477 2.94922 43.2305 2.63672C43.1133 2.32422 42.9453 2.07031 42.7266 1.875C42.4844 1.66406 42.1875 1.50781 41.8359 1.40625C41.4844 1.30469 41.1367 1.24609 40.793 1.23047V0.398438H46.4648L51.2227 12.8672L55.2891 2.4375C55.4375 2.05469 55.5625 1.65625 55.6641 1.24219C55.7734 0.820312 55.832 0.539062 55.8398 0.398438H61.2656V1.23047C61.0469 1.23828 60.7656 1.27344 60.4219 1.33594C60.0859 1.39844 59.8398 1.45703 59.6836 1.51172C59.418 1.60547 59.2383 1.76172 59.1445 1.98047C59.0508 2.19922 59.0039 2.4375 59.0039 2.69531V14.6836C59.0039 14.957 59.0508 15.1875 59.1445 15.375C59.2383 15.5625 59.418 15.7266 59.6836 15.8672C59.8242 15.9453 60.0742 16.0195 60.4336 16.0898C60.793 16.1523 61.0781 16.1875 61.2891 16.1953V17.0273ZM83.5547 17.0273H76.207V16.1953C76.4727 16.1875 76.8125 16.1602 77.2266 16.1133C77.6484 16.0664 77.9375 16 78.0938 15.9141C78.3359 15.7656 78.5117 15.5977 78.6211 15.4102C78.7383 15.2148 78.7969 14.9727 78.7969 14.6836V2.58984H78.6211L72.9492 16.7578H72.3633L66.9609 2.29688H66.8086V12.2227C66.8086 13.1836 66.8672 13.9141 66.9844 14.4141C67.1094 14.9141 67.2969 15.2734 67.5469 15.4922C67.7188 15.6562 68.0742 15.8125 68.6133 15.9609C69.1523 16.1094 69.5039 16.1875 69.668 16.1953V17.0273H62.9531V16.1953C63.3047 16.1641 63.6719 16.1055 64.0547 16.0195C64.4453 15.9336 64.7461 15.8047 64.957 15.6328C65.2305 15.4141 65.418 15.0781 65.5195 14.625C65.6211 14.1719 65.6719 13.4141 65.6719 12.3516V3.84375C65.6719 3.35156 65.6133 2.94922 65.4961 2.63672C65.3789 2.32422 65.2109 2.07031 64.9922 1.875C64.75 1.66406 64.4531 1.50781 64.1016 1.40625C63.75 1.30469 63.4023 1.24609 63.0586 1.23047V0.398438H68.7305L73.4883 12.8672L77.5547 2.4375C77.7031 2.05469 77.8281 1.65625 77.9297 1.24219C78.0391 0.820312 78.0977 0.539062 78.1055 0.398438H83.5312V1.23047C83.3125 1.23828 83.0312 1.27344 82.6875 1.33594C82.3516 1.39844 82.1055 1.45703 81.9492 1.51172C81.6836 1.60547 81.5039 1.76172 81.4102 1.98047C81.3164 2.19922 81.2695 2.4375 81.2695 2.69531V14.6836C81.2695 14.957 81.3164 15.1875 81.4102 15.375C81.5039 15.5625 81.6836 15.7266 81.9492 15.8672C82.0898 15.9453 82.3398 16.0195 82.6992 16.0898C83.0586 16.1523 83.3438 16.1875 83.5547 16.1953V17.0273Z" fill="black"/>
+              </svg>
+            </a>
+            <nav class="nav_menu-wrap">
+              <button class="nav_menu-button" aria-label="Toggle menu" aria-expanded="false">
+                <span class="nav_menu-button-line"></span>
+              </button>
+              <ul class="nav_menu">
+                <li class="nav_item"><a href="#work" class="nav_link is-current"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">work</span></a></li>
+                <li class="nav_item"><a href="#about" class="nav_link"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">About</span></a></li>
+                <li class="nav_item"><a href="#contact" class="nav_link"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">contact</span></a></li>
+              </ul>
+            </nav>
+            <div class="nav_right">
+              <div class="nav_status">
+                <span class="nav_status-icon" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="5" height="5" fill="black"/>
+                    <rect x="6" width="5" height="5" fill="black"/>
+                    <rect y="6" width="5" height="5" fill="black"/>
+                    <rect x="6" y="6" width="5" height="5" fill="black"/>
+                  </svg>
+                </span>
+                <span class="nav_status-text">open for work, dec 26</span>
+              </div>
+              <span class="nav_status-divider" aria-hidden="true">
+                <svg width="1" height="36" viewBox="0 0 1 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="0.5" y1="36" x2="0.5" stroke="black"/>
+                </svg>
+              </span>
+              <a href="#contact" class="nav_cta">
+                <span>Let’s talk</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 4L4 12M12 10.6667V4H5.33333" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrapper">
+      <section class="section-hero">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="hero-component">
+              <img src="assets/images/mom-hero.png" alt="" class="hero-shape">
+              <img src="assets/images/mom-shape.png" alt="" class="hero-bottom-shape">
+              <div class="hero-left">
+                <span class="text-size-regular">graphic designer<br />basel</span>
+              </div>
+              <div class="hero-right">
+                <h1 class="heading-style-h1">Posters and identities for<br />clubs, labels and the<br />people who dance there.</h1>
+                <p class="text-size-large hero-para">A Studio that combines full-stack brand to business leadership with AI operations to<br />handle your creative load and drive high-impact growth.</p>
+                <div class="hero-button-group">
+                  <a href="#contact" class="hero-button is-primary">
+                    <span>Contact us</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 4L4 12M12 10.6667V4H5.33333" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                    </svg>
+                  </a>
+                  <a href="#work" class="hero-button is-secondary">
+                    <span>Work</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 4L4 12M12 10.6667V4H5.33333" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-brand">
+        <div class="padding-global padding-section-medium">
+          <div class="container-large">
+            <div class="brand-component">
+              <h2 class="heading-style-h5">See how we partner with brands to turn playground ideas into A business that grows.</h2>
+              <div class="brand-grid">
+              <div class="brand-card">
+                <img src="assets/images/swissbeauty.png" alt="Swiss Beauty" class="brand-image">
+                <div class="brand-content">
+                  <span class="text-size-regular">01</span>
+                  <h3 class="brand-card_title">Swiss Beauty</h3>
+                  <p class="text-size-regular">lockout, berlin</p>
+                </div>
+                <svg class="brand-card_bg" width="439" height="709" viewBox="0 0 439 709" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 14.5L438.5 0V685L8.15814 708.5L0 14.5Z" fill="#FFD400"/>
+                </svg>
+              </div>
+              <div class="brand-card">
+                <img src="assets/images/collegemantra.png" alt="College Mantra" class="brand-image">
+                <div class="brand-content">
+                  <span class="text-size-regular">02</span>
+                  <h3 class="brand-card_title">College mantra</h3>
+                  <p class="text-size-regular">lockout, berlin</p>
+                </div>
+                <svg class="brand-card_bg" width="439" height="709" viewBox="0 0 439 709" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 14.5L438.5 0V685L8.15814 708.5L0 14.5Z" fill="#FFD400"/>
+                </svg>
+              </div>
+              <div class="brand-card">
+                <img src="assets/images/fatcat.png" alt="Fat Cat" class="brand-image">
+                <div class="brand-content">
+                  <span class="text-size-regular">03</span>
+                  <h3 class="brand-card_title">Fat cat</h3>
+                  <p class="text-size-regular">lockout, berlin</p>
+                </div>
+                <svg class="brand-card_bg" width="439" height="709" viewBox="0 0 439 709" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 14.5L438.5 0V685L8.15814 708.5L0 14.5Z" fill="#FFD400"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-logo">
+        <div class="padding-global padding-section-logo">
+          <div class="container-large">
+            <div class="logo-component">
+              <h2 class="logo-heading">TRUSTED BY</h2>
+              <div class="logo-marquee">
+                <div class="logo-marquee-track">
+                  <div class="logo-marquee-group">
+                    <div class="logo-marquee-item"><img src="assets/images/google.png" alt="Google"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/behance.png" alt="Behance"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/linkedin.png" alt="LinkedIn"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/pinterest.png" alt="Pinterest"></div>
+                  </div>
+                  <div class="logo-marquee-group">
+                    <div class="logo-marquee-item"><img src="assets/images/google.png" alt="Google"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/behance.png" alt="Behance"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/linkedin.png" alt="LinkedIn"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/pinterest.png" alt="Pinterest"></div>
+                  </div>
+                  <div class="logo-marquee-group">
+                    <div class="logo-marquee-item"><img src="assets/images/google.png" alt="Google"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/behance.png" alt="Behance"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/linkedin.png" alt="LinkedIn"></div>
+                    <div class="logo-marquee-item"><img src="assets/images/pinterest.png" alt="Pinterest"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-work" id="work">
+        <div class="padding-global padding-section-large">
+          <div class="container-large">
+            <div class="work-component">
+            <h2 class="heading-style-h5">WORK INDEX</h2>
+
+            <div class="work-lightbox">
+              <button class="work-lightbox_trigger" aria-label="Play Ame Bakery video" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <img src="assets/images/mom-video.png" alt="Ame Bakery packaging visual" class="work-lightbox_image">
+                <span class="work-lightbox_play" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="16" fill="white"/>
+                    <path d="M22.5 15.134C23.1667 15.5189 23.1667 16.4811 22.5 16.866L13.5 22.0622C12.8333 22.4471 12 21.966 12 21.1962V10.8038C12 10.034 12.8333 9.55292 13.5 9.93782L22.5 15.134Z" fill="black"/>
+                  </svg>
+                </span>
+              </button>
+
+              <div class="work-lightbox_modal" role="dialog" aria-modal="true" aria-label="Ame Bakery video">
+                <div class="work-lightbox_backdrop" data-close-lightbox></div>
+                <div class="work-lightbox_content">
+                  <button class="work-lightbox_close" aria-label="Close video" data-close-lightbox>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <div class="work-lightbox_player">
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Ame Bakery video"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="work-details">
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Ame bakery</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">SOM Projects</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Certitude</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">The Formist Group</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Mix labs</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Ace blend Ad</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Ace blend Ad</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Antigrav</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Antigrav</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Catitude</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row">
+                <h3 class="work-detail_title heading-style-h4">Ame bakery</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2016</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-testimonial">
+        <div class="padding-global padding-section-medium">
+          <div class="container-large">
+            <div class="testimonial-component">
+              <div class="testimonial-top">
+                <div class="testimonial-top_text">
+                  <span class="testimonial-label">TESTIMONIAL</span>
+                  <h2 class="heading-style heading-style-h2">Kids we shared the playground with...</h2>
+                </div>
+                <div class="testimonial-top_shape">
+                  <img src="assets/images/testimonial-shape.png" alt="">
+                </div>
+                <div class="testimonial-top_arrows">
+                  <button class="testimonial-arrow is-prev" type="button" aria-label="Previous testimonial">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7.33366 12.6663L2.66699 7.99967L7.33366 3.33301M2.66699 7.99967H13.3337" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                    </svg>
+                  </button>
+                  <button class="testimonial-arrow is-next" type="button" aria-label="Next testimonial">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8.66634 12.6663L13.333 7.99967L8.66634 3.33301M13.333 7.99967H2.66634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="testimonial-bottom">
+                <div class="swiper testimonial-slider" data-lenis-prevent>
+                  <div class="swiper-wrapper">
+
+                    <div class="swiper-slide">
+                      <div class="testimonial-card">
+                        <div class="testimonial-card-content-top">
+                          <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
+                          <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
+                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
+                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
+                        </div>
+                        <div class="testimonial-card-content-bottom">
+                          <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
+                          <div class="testimonial-author">
+                            <span class="testimonial-author_name">Shubham</span>
+                            <span class="testimonial-author_role">Creative Director</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <div class="testimonial-card">
+                        <div class="testimonial-card-content-top">
+                          <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
+                          <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
+                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
+                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
+                        </div>
+                        <div class="testimonial-card-content-bottom">
+                          <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
+                          <div class="testimonial-author">
+                            <span class="testimonial-author_name">Shubham</span>
+                            <span class="testimonial-author_role">Creative Director</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <div class="testimonial-card">
+                        <div class="testimonial-card-content-top">
+                          <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
+                          <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
+                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
+                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
+                        </div>
+                        <div class="testimonial-card-content-bottom">
+                          <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
+                          <div class="testimonial-author">
+                            <span class="testimonial-author_name">Shubham</span>
+                            <span class="testimonial-author_role">Creative Director</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                      <div class="testimonial-card">
+                        <div class="testimonial-card-content-top">
+                          <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
+                          <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
+                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
+                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
+                        </div>
+                        <div class="testimonial-card-content-bottom">
+                          <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
+                          <div class="testimonial-author">
+                            <span class="testimonial-author_name">Shubham</span>
+                            <span class="testimonial-author_role">Creative Director</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-home-about" id="about">
+        <div class="padding-global padding-section-medium">
+          <div class="container-large">
+            <div class="home-about-component">
+              <div class="home-about-top">
+                <div class="home-about-heading">
+                  <h2 class="heading-style heading-style-h5 home-about-title">ABOUT MOMM</h2>
+                </div>
+                <div class="home-about-text" id="home-about-text">
+                  <p>In a world obsessed with grinding and rigid metrics, We are kids solving complex business problems,</p>
+                  <p>scaling a brand doesn't have to be boring.</p>
+                  <p>We partner with passionate founders to crack the growth code through relentless innovation, original flair.</p>
+                  <p>Real breakthroughs happen when you like to have fun.</p>
+                </div>
+              </div>
+              <div class="home-about-bottom">
+                <img src="assets/images/mom-cta.png" alt="MOMM CTA" class="home-about-image">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-home-hero-video" id="home-hero-video">
+        <img src="assets/images/hero-video.png" alt="Hero video placeholder" class="home-hero-video-image">
+      </section>
+
+      <section class="section-home-cta" id="home-cta">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="home-cta-inner">
+              <h2 class="heading-style heading-style-h1">Book your playdate with MOMM</h2>
+              <img src="assets/images/Pixelart.svg" alt="Pixel art" class="home-cta-image">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-home-contact" id="contact">
+        <div class="padding-global padding-section-medium">
+          <div class="container-large">
+            <div class="contact-component">
+              <div class="contact-left">
+                <div class="contact-block">
+                  <span class="contact-label">GET IN TOUCH</span>
+                  <div class="contact-emails">
+                    <a href="mailto:hello@momm.studio" class="contact-email">hello@momm.studio</a>
+                    <a href="mailto:hello@momm.in" class="contact-email">hello@momm.in</a>
+                  </div>
+                </div>
+                <div class="contact-block">
+                  <img src="assets/images/contact-shape.png" alt="Contact shape" class="contact-shape">
+                </div>
+                <div class="contact-block">
+                  <p class="contact-text">Drop us your blueprint. We'll send back the roadmap to your next growth!</p>
+                  <p class="contact-text">Pick a time to jam.</p>
+                </div>
+              </div>
+              <div class="contact-right">
+                <img src="assets/images/calender.png" alt="Calendar" class="contact-calendar">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-home-instagram" id="home-instagram">
+        <div class="padding-global padding-section-medium">
+          <div class="container-large">
+            <div class="instagram-component">
+              <h2 class="heading-style heading-style-h6 instagram-title">MOMM — Instagram: momm.creative</h2>
+              <div class="instagram-marquee">
+                <div class="instagram-marquee-track">
+                  <div class="instagram-marquee-group">
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-1.png" alt="Instagram 1" class="instagram-image"></div>
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-2.png" alt="Instagram 2" class="instagram-image"></div>
+
+                    <!-- Instagram video box 1 -->
+                    <div class="instagram-marquee-item instagram-video" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                      <button class="instagram-video-poster" type="button" aria-label="Play video">
+                        <img src="assets/images/instagram-3.png" alt="Instagram video" class="instagram-image">
+                        <span class="instagram-video-play" aria-hidden="true">
+                          <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="16" fill="white"/>
+                            <path d="M22.5 15.134C23.1667 15.5189 23.1667 16.4811 22.5 16.866L13.5 22.0622C12.8333 22.4471 12 21.966 12 21.1962V10.8038C12 10.034 12.8333 9.55292 13.5 9.93782L22.5 15.134Z" fill="black"/>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="instagram-video-close" type="button" aria-label="Stop video">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <div class="instagram-video-player">
+                        <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Instagram video"></iframe>
+                      </div>
+                    </div>
+
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-4.png" alt="Instagram 4" class="instagram-image"></div>
+                  </div>
+
+                  <div class="instagram-marquee-group">
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-1.png" alt="Instagram 1" class="instagram-image"></div>
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-2.png" alt="Instagram 2" class="instagram-image"></div>
+                    <div class="instagram-marquee-item instagram-video" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                      <button class="instagram-video-poster" type="button" aria-label="Play video">
+                        <img src="assets/images/instagram-3.png" alt="Instagram video" class="instagram-image">
+                        <span class="instagram-video-play" aria-hidden="true">
+                          <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="16" fill="white"/>
+                            <path d="M22.5 15.134C23.1667 15.5189 23.1667 16.4811 22.5 16.866L13.5 22.0622C12.8333 22.4471 12 21.966 12 21.1962V10.8038C12 10.034 12.8333 9.55292 13.5 9.93782L22.5 15.134Z" fill="black"/>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="instagram-video-close" type="button" aria-label="Stop video">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <div class="instagram-video-player">
+                        <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Instagram video"></iframe>
+                      </div>
+                    </div>
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-4.png" alt="Instagram 4" class="instagram-image"></div>
+                  </div>
+
+                  <div class="instagram-marquee-group">
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-1.png" alt="Instagram 1" class="instagram-image"></div>
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-2.png" alt="Instagram 2" class="instagram-image"></div>
+                    <div class="instagram-marquee-item instagram-video" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                      <button class="instagram-video-poster" type="button" aria-label="Play video">
+                        <img src="assets/images/instagram-3.png" alt="Instagram video" class="instagram-image">
+                        <span class="instagram-video-play" aria-hidden="true">
+                          <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="16" fill="white"/>
+                            <path d="M22.5 15.134C23.1667 15.5189 23.1667 16.4811 22.5 16.866L13.5 22.0622C12.8333 22.4471 12 21.966 12 21.1962V10.8038C12 10.034 12.8333 9.55292 13.5 9.93782L22.5 15.134Z" fill="black"/>
+                          </svg>
+                        </span>
+                      </button>
+                      <button class="instagram-video-close" type="button" aria-label="Stop video">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>
+                      <div class="instagram-video-player">
+                        <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Instagram video"></iframe>
+                      </div>
+                    </div>
+                    <div class="instagram-marquee-item"><img src="assets/images/instagram-4.png" alt="Instagram 4" class="instagram-image"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="footer-component">
+            <div class="footer-top">
+              <div class="footer-intro">
+                <p class="footer-intro-title">Feedback, made effortless.</p>
+                <p class="footer-intro-body">An oversized wordmark, cropped across the bottom for a bold visual finish.</p>
+              </div>
+              <div class="footer-columns">
+                <div class="footer-column footer-resources">
+                  <h4 class="footer-column-title">Resources</h4>
+                  <ul class="footer-column-list">
+                    <li><a href="#" class="footer_link">Help Center</a></li>
+                    <li><a href="#" class="footer_link">Blog</a></li>
+                    <li><a href="#" class="footer_link">FAQs</a></li>
+                  </ul>
+                </div>
+                <div class="footer-column footer-legal">
+                  <h4 class="footer-column-title">Legal</h4>
+                  <ul class="footer-column-list">
+                    <li><a href="#" class="footer_link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer_link">Terms &amp; Conditions</a></li>
+                  </ul>
+                </div>
+                <div class="footer-column footer-social">
+                  <h4 class="footer-column-title">Social media</h4>
+                  <ul class="footer-social-list">
+                    <li>
+                      <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.5"/>
+                          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/>
+                          <path d="M8 11v5M8 8v.01M12 16v-3.5a2 2 0 0 1 4 0V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="X">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://facebook.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-image">
+              <img src="assets/images/momm-logo.png" alt="MOMM logo">
+            </div>
+
+            <div class="footer-bottom">
+              <div class="footer-bottom-left">
+                <div class="footer-business">
+                  <p class="footer-hours">Monday to Friday | 10:00 – 18:00 IST</p>
+                  <p class="footer-location">Bengaluru &amp; Kolkata, India</p>
+                  <div class="footer-emails">
+                    <a href="mailto:hello@momm.studio" class="footer_link">hello@momm.studio</a>
+                    <span class="footer-email-separator">·</span>
+                    <a href="mailto:hello@momm.in" class="footer_link">hello@momm.in</a>
+                  </div>
+                </div>
+                <a href="#contact" class="footer-cta">Let’s talk ↗</a>
+                <p class="footer-copyright">&copy; MOMM, 2026. All rights reserved.</p>
+              </div>
+              <div class="footer-bottom-right">
+                <span class="footer-studio-text">Studio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="scripts/lenis.js"></script>
+  <script src="scripts/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof Swiper !== 'undefined') {
+        new Swiper('.testimonial-slider', {
+          slidesPerView: 1.1,
+          spaceBetween: 16,
+          loop: true,
+          navigation: {
+            nextEl: '.testimonial-arrow.is-next',
+            prevEl: '.testimonial-arrow.is-prev'
+          },
+          breakpoints: {
+            768: {
+              slidesPerView: 2.5,
+              spaceBetween: 24
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('.testimonial-read-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const card = toggle.closest('.testimonial-card');
+          const more = card.querySelector('.testimonial-quote-more');
+          const isOpen = more.classList.toggle('is-open');
+          toggle.textContent = isOpen ? toggle.dataset.less : toggle.dataset.more;
+        });
+      });
+
+      // Home about text scroll reveal (line-by-line color change)
+      (function () {
+        const textBlock = document.getElementById('home-about-text');
+        if (!textBlock) return;
+
+        const lines = Array.from(textBlock.querySelectorAll('p'));
+        if (!lines.length) return;
+
+        function setProgress(el, progress) {
+          el.style.setProperty('--progress', Math.max(0, Math.min(1, progress)).toFixed(3));
+        }
+
+        function updateOnScroll() {
+          const blockRect = textBlock.getBoundingClientRect();
+          const viewportHeight = window.innerHeight;
+          const blockTop = blockRect.top;
+          const blockHeight = blockRect.height;
+
+          // Start animating when the block enters the viewport and finish when it leaves
+          const start = viewportHeight * 0.75;
+          const end = viewportHeight * 0.25;
+          const range = start - end;
+
+          lines.forEach(function (line, index) {
+            const lineRect = line.getBoundingClientRect();
+            const lineCenter = lineRect.top + lineRect.height / 2;
+            const baseProgress = (start - lineCenter) / range;
+            const stagger = index * 0.12;
+            setProgress(line, baseProgress - stagger);
+          });
+        }
+
+        window.addEventListener('scroll', updateOnScroll, { passive: true });
+        window.addEventListener('resize', updateOnScroll);
+        updateOnScroll();
+      })();
+
+      // Home Instagram slider
+      (function () {
+        const marqueeTrack = document.querySelector('.instagram-marquee-track');
+        if (!marqueeTrack) return;
+        // Duplicate existing groups to ensure a seamless infinite loop
+        const groups = Array.from(marqueeTrack.querySelectorAll('.instagram-marquee-group'));
+        if (groups.length >= 3) return;
+        const fragment = document.createDocumentFragment();
+        groups.forEach(function (group) {
+          fragment.appendChild(group.cloneNode(true));
+        });
+        marqueeTrack.appendChild(fragment);
+      })();
+    });
+  </script>
+</body>
+</html>
+
+
