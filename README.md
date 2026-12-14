@@ -390,15 +390,40 @@ git push origin feature/aman-footer-gap-fix
 4. Ask the other member to review.
 5. After approval, click **Merge pull request**.
 
-Once merged, the live site will auto-deploy via GitHub Pages.
+Once merged, the live site will auto-redeploy on Vercel.
+
+#### How to connect to Vercel
+
+1. Go to [https://vercel.com/new](https://vercel.com/new)
+2. Import your GitHub repository `momm`
+3. Framework preset: **Other** (static)
+4. Build command: leave empty
+5. Output directory: leave as default (or set to `.`)
+6. Click **Deploy**
+
+For an existing Vercel project:
+
+1. Go to [https://vercel.com/dashboard](https://vercel.com/dashboard)
+2. Open your existing project
+3. Go to **Settings → Git**
+4. Connect the `momm` GitHub repository
+5. Every push to `main` will redeploy automatically
 
 ### 7. Live link
 
-After first deploy, the site will be available at:
+This project is configured for **Vercel** deployment. After connecting the GitHub repo to Vercel, the site will be available at:
 
 ```
-https://YOUR_USERNAME.github.io/momm/
+https://momm.vercel.app/
 ```
+
+Or if you already have a Vercel project:
+
+```
+https://your-existing-project-name.vercel.app/
+```
+
+Once a PR is merged into `main`, Vercel will automatically redeploy the site.
 
 ### 8. File ownership (suggested split)
 
