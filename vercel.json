@@ -3,8 +3,6 @@
   "public": true,
   "github": {
     "enabled": true,
-    "silent": true,
-    "autoJobCancelation": true
-  },
-  "outputDirectory": "."
+    "silent": true
+  }
 }
