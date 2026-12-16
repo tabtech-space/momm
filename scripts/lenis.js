@@ -27,9 +27,4 @@
 
   // Expose globally so other scripts can hook into the smooth scroll
   window.mommLenis = lenis;
-
-  // Re-emit a synthetic 'scroll' event for legacy scroll listeners
-  lenis.on('scroll', function () {
-    window.dispatchEvent(new Event('scroll'));
-  });
 })();

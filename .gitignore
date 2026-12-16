@@ -18,13 +18,10 @@ Thumbs.db
 .idea/
 
 # Generated screenshots / temp files
-*.png
-*.jpg
-*.jpeg
 screenshot-*.png
 footer-*.png
 hero-check*.png
-instagram-*.png
+instagram-check-*.png
 marquee-frame-*.png
 smooth-scroll-verify.png
 
