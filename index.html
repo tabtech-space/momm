@@ -27,6 +27,25 @@
                 <li class="nav_item"><a href="#work" class="nav_link is-current"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">work</span></a></li>
                 <li class="nav_item"><a href="#about" class="nav_link"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">About</span></a></li>
                 <li class="nav_item"><a href="#contact" class="nav_link"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">contact</span></a></li>
+                <li class="nav_item nav_item-meta">
+                  <div class="nav_status">
+                    <span class="nav_status-icon" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="5" height="5" fill="black"/>
+                        <rect x="6" width="5" height="5" fill="black"/>
+                        <rect y="6" width="5" height="5" fill="black"/>
+                        <rect x="6" y="6" width="5" height="5" fill="black"/>
+                      </svg>
+                    </span>
+                    <span class="nav_status-text">open for work, dec 26</span>
+                  </div>
+                  <a href="#contact" class="nav_cta">
+                    <span>Let’s talk</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 4L4 12M12 10.6667V4H5.33333" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                    </svg>
+                  </a>
+                </li>
               </ul>
             </nav>
             <div class="nav_right">
@@ -97,38 +116,51 @@
             <div class="brand-component">
               <h2 class="heading-style-h5">See how we partner with brands to turn playground ideas into A business that grows.</h2>
               <div class="brand-grid">
-              <div class="brand-card">
-                <img src="assets/images/swissbeauty.png" alt="Swiss Beauty" class="brand-image">
+              <div class="brand-card" data-brand="swiss">
+                <div class="brand-card_visual">
+                  <img src="assets/images/swissbeauty.png" alt="Swiss Beauty" class="brand-image">
+                  <svg class="brand-card_bg is-green" viewBox="0 0 440 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="brand-card_bg-shape" d="M20 20 C120 60 380 0 420 40 C460 80 420 560 380 600 C340 640 80 620 40 580 C0 540 20 120 20 20 Z" fill="#7BF23A"/>
+                    <circle class="brand-card_bg-accent" cx="360" cy="80" r="24" fill="#111111" fill-opacity="0.12"/>
+                    <rect class="brand-card_bg-accent" x="40" y="520" width="60" height="8" rx="4" fill="#111111" fill-opacity="0.16"/>
+                  </svg>
+                </div>
                 <div class="brand-content">
                   <span class="text-size-regular">01</span>
                   <h3 class="brand-card_title">Swiss Beauty</h3>
                   <p class="text-size-regular">lockout, berlin</p>
                 </div>
-                <svg class="brand-card_bg" width="439" height="709" viewBox="0 0 439 709" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0 14.5L438.5 0V685L8.15814 708.5L0 14.5Z" fill="#FFD400"/>
-                </svg>
               </div>
-              <div class="brand-card">
-                <img src="assets/images/collegemantra.png" alt="College Mantra" class="brand-image">
+              <div class="brand-card" data-brand="college">
+                <div class="brand-card_visual">
+                  <img src="assets/images/collegemantra.png" alt="College Mantra" class="brand-image">
+                  <svg class="brand-card_bg is-pink" viewBox="0 0 440 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="brand-card_bg-shape" x="20" y="20" width="400" height="600" rx="40" fill="#FF6BFF"/>
+                    <circle class="brand-card_bg-accent" cx="60" cy="70" r="18" fill="#111111" fill-opacity="0.12"/>
+                    <circle class="brand-card_bg-accent" cx="380" cy="580" r="26" fill="#111111" fill-opacity="0.1"/>
+                    <path class="brand-card_bg-accent" d="M50 580 L390 60" stroke="#111111" stroke-opacity="0.08" stroke-width="2"/>
+                  </svg>
+                </div>
                 <div class="brand-content">
                   <span class="text-size-regular">02</span>
                   <h3 class="brand-card_title">College mantra</h3>
                   <p class="text-size-regular">lockout, berlin</p>
                 </div>
-                <svg class="brand-card_bg" width="439" height="709" viewBox="0 0 439 709" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0 14.5L438.5 0V685L8.15814 708.5L0 14.5Z" fill="#FFD400"/>
-                </svg>
               </div>
-              <div class="brand-card">
-                <img src="assets/images/fatcat.png" alt="Fat Cat" class="brand-image">
+              <div class="brand-card" data-brand="fatcat">
+                <div class="brand-card_visual">
+                  <img src="assets/images/fatcat.png" alt="Fat Cat" class="brand-image">
+                  <svg class="brand-card_bg is-blue" viewBox="0 0 440 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="brand-card_bg-shape" d="M0 120 C120 40 320 40 440 120 V560 C320 620 120 620 0 560 V120 Z" fill="#2EC4FF"/>
+                    <circle class="brand-card_bg-accent" cx="220" cy="60" r="28" fill="#111111" fill-opacity="0.1"/>
+                    <rect class="brand-card_bg-accent" x="360" y="300" width="8" height="80" rx="4" fill="#111111" fill-opacity="0.14"/>
+                  </svg>
+                </div>
                 <div class="brand-content">
                   <span class="text-size-regular">03</span>
                   <h3 class="brand-card_title">Fat cat</h3>
                   <p class="text-size-regular">lockout, berlin</p>
                 </div>
-                <svg class="brand-card_bg" width="439" height="709" viewBox="0 0 439 709" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0 14.5L438.5 0V685L8.15814 708.5L0 14.5Z" fill="#FFD400"/>
-                </svg>
               </div>
             </div>
           </div>
@@ -168,23 +200,27 @@
       </section>
 
       <section class="section-work" id="work">
-        <div class="padding-global padding-section-large">
+        <div class="padding-global padding-section-medium">
           <div class="container-large">
-            <div class="work-component">
-            <h2 class="heading-style-h5">WORK INDEX</h2>
+            <div class="work-component is-hover-index">
+              <div class="work-index-heading">
+                <h2 class="heading-style-h5">WORK INDEX</h2>
+              </div>
 
-            <div class="work-lightbox">
-              <button class="work-lightbox_trigger" aria-label="Play Ame Bakery video" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
-                <img src="assets/images/mom-video.png" alt="Ame Bakery packaging visual" class="work-lightbox_image">
-                <span class="work-lightbox_play" aria-hidden="true">
-                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="32" height="32" rx="16" fill="white"/>
-                    <path d="M22.5 15.134C23.1667 15.5189 23.1667 16.4811 22.5 16.866L13.5 22.0622C12.8333 22.4471 12 21.966 12 21.1962V10.8038C12 10.034 12.8333 9.55292 13.5 9.93782L22.5 15.134Z" fill="black"/>
-                  </svg>
-                </span>
-              </button>
+              <div class="work-preview-panel" aria-hidden="true">
+                <div class="work-preview-stage">
+                  <img src="assets/images/mom-video.png" alt="" class="work-preview-image">
+                  <div class="work-preview-video"></div>
+                  <button class="work-preview-play" type="button" aria-label="Play video">
+                    <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="32" height="32" rx="16" fill="white"/>
+                      <path d="M22.5 15.134C23.1667 15.5189 23.1667 16.4811 22.5 16.866L13.5 22.0622C12.8333 22.4471 12 21.966 12 21.1962V10.8038C12 10.034 12.8333 9.55292 13.5 9.93782L22.5 15.134Z" fill="black"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
 
-              <div class="work-lightbox_modal" role="dialog" aria-modal="true" aria-label="Ame Bakery video">
+              <div class="work-lightbox_modal" role="dialog" aria-modal="true" aria-label="Work video">
                 <div class="work-lightbox_backdrop" data-close-lightbox></div>
                 <div class="work-lightbox_content">
                   <button class="work-lightbox_close" aria-label="Close video" data-close-lightbox>
@@ -193,14 +229,13 @@
                     </svg>
                   </button>
                   <div class="work-lightbox_player">
-                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Ame Bakery video"></iframe>
+                    <iframe src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Work video"></iframe>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="work-details">
-              <div class="history-detail-row">
+              <div class="work-details">
+              <div class="history-detail-row" data-preview-image="assets/images/mom-video.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Ame bakery</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -208,7 +243,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/instagram-1.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">SOM Projects</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -216,7 +251,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/instagram-2.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Certitude</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -224,7 +259,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/instagram-3.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">The Formist Group</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -232,7 +267,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/instagram-4.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Mix labs</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -240,7 +275,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/swissbeauty.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Ace blend Ad</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -248,7 +283,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/collegemantra.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Ace blend Ad</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -256,7 +291,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/fatcat.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Antigrav</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -264,7 +299,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/mom-cta.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Antigrav</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -272,7 +307,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/testimonial-shape.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Catitude</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -280,7 +315,7 @@
                 </div>
               </div>
 
-              <div class="history-detail-row">
+              <div class="history-detail-row" data-preview-image="assets/images/mom-hero.png" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
                 <h3 class="work-detail_title heading-style-h4">Ame bakery</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
@@ -291,6 +326,162 @@
           </div>
         </div>
       </section>
+
+      
+
+      <section class="section-services-marquee">
+        <div class="services-marquee-component">
+          <div class="services-marquee services-marquee--right-to-left">
+            <div class="services-marquee-track">
+              <div class="services-marquee-group">
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon1.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Ad strategy</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon2.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Founder consultation</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon1.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Ad strategy</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--blue">
+                  <span class="services-marquee-text">UX/ UI design</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--no-border">
+                  <img src="assets/images/icon2.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">AI workflows</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--blue">
+                  <span class="services-marquee-text">UX/ UI design</span>
+                </div>
+              </div>
+              <div class="services-marquee-group" aria-hidden="true">
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon1.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Ad strategy</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon2.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Founder consultation</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon1.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Ad strategy</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--blue">
+                  <span class="services-marquee-text">UX/ UI design</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--no-border">
+                  <img src="assets/images/icon2.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">AI workflows</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--blue">
+                  <span class="services-marquee-text">UX/ UI design</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="services-marquee services-marquee--left-to-right">
+            <div class="services-marquee-track">
+              <div class="services-marquee-group">
+                <div class="services-marquee-item services-marquee-item--yellow">
+                  <img src="assets/images/icon3.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Brand strategy</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--pink">
+                  <span class="services-marquee-text">Post an Ad</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon4.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Event &amp; retail</span>
+                </div>
+                <div class="services-marquee-item">
+                  <span class="services-marquee-text">Packaging production</span>
+                  <img src="assets/images/icon3.svg" alt="" class="services-marquee-icon">
+                </div>
+                <div class="services-marquee-item services-marquee-item--yellow">
+                  <img src="assets/images/icon3.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Brand strategy</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--pink">
+                  <span class="services-marquee-text">Post an Ad</span>
+                </div>
+              </div>
+              <div class="services-marquee-group" aria-hidden="true">
+                <div class="services-marquee-item services-marquee-item--yellow">
+                  <img src="assets/images/icon3.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Brand strategy</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--pink">
+                  <span class="services-marquee-text">Post an Ad</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon4.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Event &amp; retail</span>
+                </div>
+                <div class="services-marquee-item">
+                  <span class="services-marquee-text">Packaging production</span>
+                  <img src="assets/images/icon3.svg" alt="" class="services-marquee-icon">
+                </div>
+                <div class="services-marquee-item services-marquee-item--yellow">
+                  <img src="assets/images/icon3.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Brand strategy</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--pink">
+                  <span class="services-marquee-text">Post an Ad</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="services-marquee services-marquee--right-to-left">
+            <div class="services-marquee-track">
+              <div class="services-marquee-group">
+                <div class="services-marquee-item services-marquee-item--orange">
+                  <span class="services-marquee-text">Video production &amp; campains</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon5.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">AlgoRHYTHMS</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--orange">
+                  <span class="services-marquee-text">Video production &amp; campains</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--no-border">
+                  <img src="assets/images/icon6.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Creative leadership &amp; ops</span>
+                </div>
+                <div class="services-marquee-item">
+                  <span class="services-marquee-text">Production</span>
+                </div>
+              </div>
+              <div class="services-marquee-group" aria-hidden="true">
+                <div class="services-marquee-item services-marquee-item--orange">
+                  <span class="services-marquee-text">Video production &amp; campains</span>
+                </div>
+                <div class="services-marquee-item">
+                  <img src="assets/images/icon5.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">AlgoRHYTHMS</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--orange">
+                  <span class="services-marquee-text">Video production &amp; campains</span>
+                </div>
+                <div class="services-marquee-item services-marquee-item--no-border">
+                  <img src="assets/images/icon6.svg" alt="" class="services-marquee-icon">
+                  <span class="services-marquee-text">Creative leadership &amp; ops</span>
+                </div>
+                <div class="services-marquee-item">
+                  <span class="services-marquee-text">Production</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       <section class="section-testimonial">
         <div class="padding-global padding-section-medium">
@@ -394,6 +585,18 @@
                       </div>
                     </div>
                   </div>
+                </div>
+                <div class="testimonial-top_arrows testimonial-top_arrows--mobile">
+                  <button class="testimonial-arrow is-prev" type="button" aria-label="Previous testimonial">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7.33366 12.6663L2.66699 7.99967L7.33366 3.33301M2.66699 7.99967H13.3337" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                    </svg>
+                  </button>
+                  <button class="testimonial-arrow is-next" type="button" aria-label="Next testimonial">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8.66634 12.6663L13.333 7.99967L8.66634 3.33301M13.333 7.99967H2.66634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                    </svg>
+                  </button>
                 </div>
               </div>
             </div>
@@ -566,6 +769,7 @@
           <div class="footer-component">
             <div class="footer-top">
               <div class="footer-intro">
+                <img src="assets/images/mobile-footer-logo.png" alt="MOMM" class="mobile-footer-logo">
                 <p class="footer-intro-title">Feedback, made effortless.</p>
                 <p class="footer-intro-body">An oversized wordmark, cropped across the bottom for a bold visual finish.</p>
               </div>
@@ -586,8 +790,9 @@
                   </ul>
                 </div>
                 <div class="footer-column footer-social">
-                  <h4 class="footer-column-title">Social media</h4>
-                  <ul class="footer-social-list">
+                  <div class="footer-social-group">
+                    <h4 class="footer-column-title">Social media</h4>
+                    <ul class="footer-social-list">
                     <li>
                       <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -620,6 +825,10 @@
                       </a>
                     </li>
                   </ul>
+                  </div>
+                </div>
+                <div class="footer-column footer-hours-mobile">
+                  <p class="footer-hours">Monday to Friday<br>10:00 – 18:00 IST</p>
                 </div>
               </div>
             </div>
@@ -631,7 +840,6 @@
             <div class="footer-bottom">
               <div class="footer-bottom-left">
                 <div class="footer-business">
-                  <p class="footer-hours">Monday to Friday | 10:00 – 18:00 IST</p>
                   <p class="footer-location">Bengaluru &amp; Kolkata, India</p>
                   <div class="footer-emails">
                     <a href="mailto:hello@momm.studio" class="footer_link">hello@momm.studio</a>
@@ -664,6 +872,11 @@
           slidesPerView: 1.1,
           spaceBetween: 16,
           loop: true,
+          roundLengths: true,
+          speed: 500,
+          grabCursor: true,
+          touchStartPreventDefault: false,
+          touchMoveStopPropagation: false,
           navigation: {
             nextEl: '.testimonial-arrow.is-next',
             prevEl: '.testimonial-arrow.is-prev'
@@ -698,25 +911,39 @@
           el.style.setProperty('--progress', Math.max(0, Math.min(1, progress)).toFixed(3));
         }
 
+        let ticking = false;
+        let isTextBlockVisible = false;
+
         function updateOnScroll() {
-          const blockRect = textBlock.getBoundingClientRect();
-          const viewportHeight = window.innerHeight;
-          const blockTop = blockRect.top;
-          const blockHeight = blockRect.height;
+          if (!isTextBlockVisible || ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            const blockRect = textBlock.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+            const blockTop = blockRect.top;
+            const blockHeight = blockRect.height;
 
-          // Start animating when the block enters the viewport and finish when it leaves
-          const start = viewportHeight * 0.75;
-          const end = viewportHeight * 0.25;
-          const range = start - end;
+            // Start animating when the block enters the viewport and finish when it leaves
+            const start = viewportHeight * 0.75;
+            const end = viewportHeight * 0.25;
+            const range = start - end;
 
-          lines.forEach(function (line, index) {
-            const lineRect = line.getBoundingClientRect();
-            const lineCenter = lineRect.top + lineRect.height / 2;
-            const baseProgress = (start - lineCenter) / range;
-            const stagger = index * 0.12;
-            setProgress(line, baseProgress - stagger);
+            lines.forEach(function (line, index) {
+              const lineRect = line.getBoundingClientRect();
+              const lineCenter = lineRect.top + lineRect.height / 2;
+              const baseProgress = (start - lineCenter) / range;
+              const stagger = index * 0.12;
+              setProgress(line, baseProgress - stagger);
+            });
+            ticking = false;
           });
         }
+
+        const textObserver = new IntersectionObserver(function (entries) {
+          isTextBlockVisible = entries[0].isIntersecting;
+          if (isTextBlockVisible) updateOnScroll();
+        }, { threshold: 0 });
+        textObserver.observe(textBlock);
 
         window.addEventListener('scroll', updateOnScroll, { passive: true });
         window.addEventListener('resize', updateOnScroll);
