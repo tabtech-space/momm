@@ -1,0 +1,5 @@
+# Local-only files that are not uploaded when deploying with Vercel CLI
+node_modules
+_compare-report
+.DS_Store
+.env*

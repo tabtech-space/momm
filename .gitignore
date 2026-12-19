@@ -40,3 +40,5 @@ server.log
 # qa-footer.mjs
 # verify-footer.mjs
 # verify-inline-video.mjs
+.vercel
+.env*
