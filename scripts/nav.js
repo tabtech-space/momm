@@ -57,7 +57,6 @@
   const previewPanel = component.querySelector('.work-preview-panel');
   const previewImage = component.querySelector('.work-preview-image');
   const previewVideo = component.querySelector('.work-preview-video');
-  const previewPlay = component.querySelector('.work-preview-play');
   const modal = component.querySelector('.work-lightbox_modal');
   const modalIframe = modal?.querySelector('iframe');
   const closeButtons = modal?.querySelectorAll('.work-lightbox_close, [data-close-lightbox]');
@@ -244,14 +243,6 @@
     row.setAttribute('tabindex', '0');
   });
 
-  previewPlay?.addEventListener('click', function () {
-    if (!activeVideoUrl) return;
-    if (previewVideo) {
-      previewVideo.innerHTML = '<iframe src="' + activeVideoUrl + '?autoplay=1&mute=1&rel=0&playsinline=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    }
-    previewPanel?.classList.add('is-playing');
-  });
-
   previewPanel?.addEventListener('mouseleave', function (e) {
     const toElement = e.relatedTarget;
     if (toElement && toElement.closest('.history-detail-row')) {
@@ -406,4 +397,134 @@
       videoBox.classList.remove('is-playing');
     }
   });
+})();
+
+// Brand card pixel-reveal entrance animation
+(function () {
+  'use strict';
+
+  const cards = document.querySelectorAll('.brand-card');
+  if (!cards.length) return;
+
+  const PIXEL_COLS = 14;
+  const PIXEL_ROWS = 18;
+  const REVEAL_DURATION = 950;
+
+  // Shared SVG defs for clip paths
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svgDefs = document.createElementNS(svgNS, 'svg');
+  svgDefs.setAttribute('width', '0');
+  svgDefs.setAttribute('height', '0');
+  svgDefs.setAttribute('style', 'position:absolute;pointer-events:none;');
+  const defs = document.createElementNS(svgNS, 'defs');
+  svgDefs.appendChild(defs);
+  document.body.appendChild(svgDefs);
+
+  function buildPixelGrid(cols, rows) {
+    const squares = [];
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const centreX = (cols - 1) / 2;
+        const centreY = (rows - 1) / 2;
+        const distance = Math.sqrt((x - centreX) ** 2 + (y - centreY) ** 2);
+        squares.push({ x, y, order: distance + Math.random() * 3 });
+      }
+    }
+    squares.sort(function (a, b) { return a.order - b.order; });
+    return squares;
+  }
+
+  function createClipPath(id, squares, cols, rows) {
+    let clipPath = defs.querySelector('#' + id);
+    if (!clipPath) {
+      clipPath = document.createElementNS(svgNS, 'clipPath');
+      clipPath.setAttribute('id', id);
+      clipPath.setAttribute('clipPathUnits', 'objectBoundingBox');
+      defs.appendChild(clipPath);
+    }
+    clipPath.innerHTML = '';
+    for (let i = 0; i < squares.length; i++) {
+      const sq = squares[i];
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', (sq.x / cols).toFixed(5));
+      rect.setAttribute('y', (sq.y / rows).toFixed(5));
+      rect.setAttribute('width', (1 / cols).toFixed(5));
+      rect.setAttribute('height', (1 / rows).toFixed(5));
+      clipPath.appendChild(rect);
+    }
+    return clipPath;
+  }
+
+  function hideVisual(visual, id) {
+    createClipPath(id, [], PIXEL_COLS, PIXEL_ROWS);
+    visual.style.clipPath = 'url(#' + id + ')';
+  }
+
+  function revealVisual(visual, squares, id) {
+    const start = performance.now();
+    const total = squares.length;
+
+    function frame(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / REVEAL_DURATION, 1);
+      // ease-out-quint
+      const eased = 1 - Math.pow(1 - progress, 5);
+      const count = Math.floor(eased * total);
+      createClipPath(id, squares.slice(0, count), PIXEL_COLS, PIXEL_ROWS);
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        visual.style.clipPath = '';
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting && !entry.target.classList.contains('is-revealed')) {
+        entry.target.classList.add('is-revealed');
+        const visual = entry.target.querySelector('.brand-card_visual');
+        const id = entry.target.getAttribute('data-pixel-clip');
+        if (!visual || !id) return;
+        const squares = buildPixelGrid(PIXEL_COLS, PIXEL_ROWS);
+        entry.target.dataset.pixelSquares = JSON.stringify(squares);
+        revealVisual(visual, squares, id);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+
+  cards.forEach(function (card, index) {
+    const visual = card.querySelector('.brand-card_visual');
+    if (!visual) return;
+    const id = 'brand-pixel-clip-' + index;
+    card.setAttribute('data-pixel-clip', id);
+    hideVisual(visual, id);
+    observer.observe(card);
+  });
+})();
+
+// Hero Lottie — cat + UFO scene
+(function () {
+  'use strict';
+
+  const container = document.getElementById('hero-lottie');
+  if (!container || typeof window.lottie === 'undefined') return;
+
+  fetch(container.getAttribute('data-src'))
+    .then(function (response) { return response.json(); })
+    .then(function (animationData) {
+      window.lottie.loadAnimation({
+        container: container,
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        // Lets the scene fill the full-width box; its height is set in the CSS.
+        rendererSettings: { preserveAspectRatio: 'none' },
+        animationData: animationData
+      });
+    })
+    .catch(function () {
+      // If the animation cannot load the hero simply shows without it.
+    });
 })();
