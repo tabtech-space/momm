@@ -138,9 +138,11 @@ html {
   /* Viewport-proportional scaling (Tabtech-style).
      Reference design is 1440px wide with a 16px root font.
      1rem scales linearly with viewport width so the whole page zooms like a canvas.
-     Below 768px we lock the root at 16px so the existing mobile media-query
-     overrides render at the sizes they were authored for. */
-  font-size: calc(100vw / 1440 * 16);
+     On windows too short for the navigation and the hero (52rem tall together at
+     the reference size) the root shrinks just enough that both always fit the
+     screen height. Below 768px we lock the root at 16px so the existing mobile
+     media-query overrides render at the sizes they were authored for. */
+  font-size: min(calc(100vw / 1440 * 16), calc(100vh / 52));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* Allow Lenis to drive smooth scrolling */
@@ -1449,21 +1451,40 @@ h6 {
 }
 
 /* Animated scene (1440x875 frame) resting on the hero's bottom edge.
-   It spans the full screen width but keeps the height it has at the content
-   width (screen width minus the side padding) and is stretched sideways to fill
-   that width, so the hero keeps its size and the UFO stays in view.
+   Its height is set in rem (the height it has at the content width at the
+   reference size) so it follows the root font-size. It fills the screen width
+   up to a 10% sideways stretch, which keeps the UFO in view without visibly
+   distorting the pixel art; on wider screens it stops at that width and stays
+   centred, and the hero's ground line (.hero-ground) continues to the screen
+   edges.
    The frame has 19 units of empty space under its ground line, so it is pulled
    down by that amount to lay the ground line on the hero's bottom edge. The
    empty top of the frame is clipped by .section-hero. */
-.hero-lottie {
+.hero-lottie,
+.hero-ground {
   position: absolute;
-  z-index: 1;
-  left: 0;
   right: 0;
   bottom: 0;
-  height: calc((100vw - 2 * var(--padding-global--desktop)) * 875 / 1440);
-  margin-bottom: calc((100vw - 2 * var(--padding-global--desktop)) * -19 / 1440);
+  left: 0;
+  height: 52.2569rem;
+  margin-bottom: -1.1347rem;
   pointer-events: none;
+}
+
+.hero-lottie {
+  z-index: 1;
+  width: min(94.6rem, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Ground line for the parts of the hero's bottom edge the scene does not reach.
+   It uses the same frame and scaling as the scene, and copies the scene's own
+   ground line exactly (colour, thickness and position), so the two join seamlessly. */
+.hero-ground {
+  z-index: 0;
+  display: block;
+  width: 100%;
 }
 
 .hero-lottie svg {
@@ -2810,12 +2831,68 @@ h6 {
 }
 
 .testimonial-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--spacing--medium);
   height: 100%;
   padding: 1.5rem;
   border: 0.8px solid #000000;
+  transition: background-color 0.35s ease;
+}
+
+/* Pixel hover: blue background + light squares pop in (staggered via --pixel-delay) */
+.testimonial-card:hover,
+.testimonial-card:focus-within {
+  background-color: #33bef6;
+}
+
+.testimonial-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.testimonial-pixel {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity 0.3s ease var(--pixel-delay, 0s),
+    transform 0.35s ease var(--pixel-delay, 0s);
+}
+
+.testimonial-card:hover .testimonial-pixel,
+.testimonial-card:focus-within .testimonial-pixel {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.testimonial-card-content-top,
+.testimonial-card-content-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-card:hover .testimonial-author_role,
+.testimonial-card:focus-within .testimonial-author_role,
+.testimonial-card:hover .testimonial-quote-more,
+.testimonial-card:focus-within .testimonial-quote-more {
+  color: rgba(0, 0, 0, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card,
+  .testimonial-pixel {
+    transition: none;
+  }
+
+  .testimonial-pixel {
+    transform: none;
+  }
 }
 
 .testimonial-card-content-top {
@@ -3454,7 +3531,8 @@ h6 {
   }
 
   /* The hero is tall enough on small screens, so here the scene scales evenly. */
-  .hero-lottie {
+  .hero-lottie,
+  .hero-ground {
     height: auto;
     aspect-ratio: 1440 / 875;
     margin-bottom: -1.3194%;
