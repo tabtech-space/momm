@@ -747,10 +747,23 @@
   const container = document.getElementById('hero-lottie');
   if (!container || typeof window.lottie === 'undefined') return;
 
+  let anim = null;
+  let shouldStart = false;
+
+  function start() {
+    if (!anim) { shouldStart = true; return; }
+    anim.goToAndPlay(0);
+  }
+
+  // Restart the Lottie on every page/loader transition-end (initial load,
+  // returning from the game, etc.).
+  document.addEventListener('momm:transition-end', start);
+  window.addEventListener('momm:transition-end', start);
+
   fetch(container.getAttribute('data-src'))
     .then(function (response) { return response.json(); })
     .then(function (animationData) {
-      const anim = window.lottie.loadAnimation({
+      anim = window.lottie.loadAnimation({
         container: container,
         renderer: 'svg',
         loop: true,
@@ -760,39 +773,21 @@
         animationData: animationData
       });
 
-      function start() {
-        anim.play();
-        document.removeEventListener('momm:enter', onEnter);
-        document.removeEventListener('momm:transition-end', start);
-        window.removeEventListener('momm:enter', onEnter);
-        window.removeEventListener('momm:transition-end', start);
-      }
-
-      function onEnter() {
-        // The loader itself fires a wipe/transition after momm:enter. Wait for
-        // the page-transition grid to finish revealing, then start the Lottie.
-        document.addEventListener('momm:transition-end', start, { once: true });
-        window.addEventListener('momm:transition-end', start, { once: true });
-        // Fallback: if no page transition fires within ~900 ms, play anyway.
-        window.setTimeout(function () {
-          if (anim.isPaused) start();
-        }, 1200);
-      }
-
-      // If the loading screen is still active, wait for its transition to finish.
+      // If the loading screen is still active, wait for the transition-end
+      // event. Otherwise start immediately.
       const loader = document.getElementById('momm-loader');
       const inLoaderMode = loader && loader.shadowRoot && (function () {
         const inner = loader.shadowRoot.getElementById('loader');
         return inner && inner.style.display !== 'none';
       })();
 
-      if (inLoaderMode) {
-        // Loader fires momm:enter when the user clicks Enter; the page
-        // transition then plays and finishes with momm:transition-end.
-        document.addEventListener('momm:enter', onEnter, { once: true });
-        window.addEventListener('momm:enter', onEnter, { once: true });
-      } else {
+      if (!inLoaderMode || shouldStart) {
         start();
+      } else {
+        // Fallback: if no transition-end fires, play anyway.
+        window.setTimeout(function () {
+          if (anim && anim.isPaused) start();
+        }, 1200);
       }
     })
     .catch(function () {
