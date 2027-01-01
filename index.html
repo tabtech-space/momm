@@ -1148,11 +1148,13 @@
         });
       })();
 
-      // MOMM colour-block text reveal (about section)
+      // MOMM colour-block text reveal (about section) — scroll-driven, reversible
       (function () {
         const MIXED = ['#ffd400', '#2ec4ff', '#ff6bff', '#7bf23a', '#ff8a00'];
         const ONE = { yellow: '#ffd400', blue: '#2ec4ff', pink: '#ff6bff', green: '#7bf23a', orange: '#ff8a00' };
-        const START = 0.2, GAP = 0.13, PAD = 6;
+        const PAD = 6;
+        const WORD_STAGGER = 0.04; // each word starts its reveal 4% later in scroll
+        const WORD_WINDOW = 0.55;  // each word's reveal sweep takes 55% of scroll range
         const ease = function (v) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, v)), 3); };
 
         function setUp(box) {
@@ -1160,7 +1162,7 @@
           box.dataset.blocksReady = '1';
           if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-          const one = ONE[box.dataset.blocks], speed = parseFloat(box.dataset.speed) || 1;
+          const one = ONE[box.dataset.blocks];
           let cover = box.dataset.cover;
           for (let n = box; n && !cover; n = n.parentElement) {
             const c = window.getComputedStyle(n).backgroundColor;
@@ -1174,7 +1176,10 @@
           canvas.style.cssText = 'position:absolute;left:' + (-PAD) + 'px;top:' + (-PAD) + 'px;max-width:none;margin:0;pointer-events:none';
           box.appendChild(canvas);
 
-          let words = [], t = 0, end = 1, last = 0, width = 0, height = 0;
+          let words = [], width = 0, height = 0;
+          let scrollProgress = 0;
+          let isVisible = false;
+          let ticking = false;
 
           function measure() {
             width = box.offsetWidth + PAD * 2;
@@ -1206,20 +1211,20 @@
                   y: top,
                   w: q.width + 2,
                   h: base + m.actualBoundingBoxDescent + size * 0.05 - top,
-                  at: START + i * GAP,
                   front: one || MIXED[i % 5],
                   back: one ? '#000' : MIXED[(i + 2) % 5]
                 });
               }
             }
-            end = START + Math.max(0, words.length - 1) * GAP + 0.5;
           }
 
           function paint() {
             ctx.setTransform(2, 0, 0, 2, 0, 0);
             ctx.clearRect(0, 0, width, height);
-            words.forEach(function (w) {
-              const s = t - w.at;
+            words.forEach(function (w, i) {
+              // Map global scroll progress to this word's local sweep (0 = covered, 1 = revealed)
+              const wp = Math.max(0, Math.min(1, (scrollProgress - i * WORD_STAGGER) / WORD_WINDOW));
+              const s = wp * 0.56; // 0.56s is the original one-shot sweep duration
               const lead = ease(s / 0.16);
               const full = ease((s - 0.04) / 0.16);
               const out = ease((s - 0.26) / 0.16);
@@ -1245,28 +1250,37 @@
             });
           }
 
-          const refresh = function () { measure(); paint(); };
-          const resized = new ResizeObserver(refresh);
-          function tick(now) {
-            t += last ? Math.min(0.1, (now - last) / 1000) * speed : 0;
-            last = now;
-            if (t >= end) { resized.disconnect(); canvas.remove(); return; }
-            paint();
-            requestAnimationFrame(tick);
+          function updateOnScroll() {
+            if (!isVisible || ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+              const rect = box.getBoundingClientRect();
+              const vh = window.innerHeight;
+              // Reveal starts when section top hits 75% viewport, finishes at 25% viewport
+              const start = vh * 0.75;
+              const end = vh * 0.25;
+              const range = start - end;
+              scrollProgress = Math.max(0, Math.min(1, (start - rect.top) / range));
+              paint();
+              ticking = false;
+            });
           }
-          const play = function () { requestAnimationFrame(tick); };
+
+          const refresh = function () { measure(); paint(); };
+          const resized = new ResizeObserver(function () { measure(); updateOnScroll(); });
+          const seen = new IntersectionObserver(function (entries) {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible) updateOnScroll();
+          }, { threshold: 0 });
 
           refresh();
+          seen.observe(box);
+          window.addEventListener('scroll', updateOnScroll, { passive: true });
+          window.addEventListener('resize', function () { measure(); updateOnScroll(); });
           document.fonts.ready.then(function () {
             if (!canvas.isConnected) return;
             refresh();
             resized.observe(box);
-            const seen = new IntersectionObserver(function (entries) {
-              if (!entries.some(function (e) { return e.isIntersecting; })) return;
-              seen.disconnect();
-              if (document.body.inert) window.addEventListener('momm:enter', play, { once: true }); else play();
-            }, { rootMargin: '0px 0px -20% 0px' });
-            seen.observe(box);
           });
         }
 
