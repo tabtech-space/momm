@@ -3284,10 +3284,11 @@ h6 {
   margin-bottom: 0;
 }
 
-/* Soft grey words for the optional secondary tone inside the colour-block reveal. */
+/* All About text is black; .soft no longer applies a grey tone. */
+.home-about-text p,
 .home-about-text p .soft,
 .home-about-text p.soft {
-  color: #787878;
+  color: #000000;
 }
 
 /* The colour-block reveal is driven by the inline canvas script (data-blocks).
