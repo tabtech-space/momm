@@ -1252,35 +1252,47 @@
             });
           }
 
-          function updateOnScroll() {
-            if (!isVisible || ticking) return;
+          function playReveal() {
+            if (ticking) return;
             ticking = true;
-            requestAnimationFrame(function () {
-              const rect = section.getBoundingClientRect();
-              const vh = window.innerHeight;
-              // Reveal starts when the About section top is in the lower half
-              // of the viewport, and finishes only once the section has scrolled
-              // well past center so every word (including the last lines) has
-              // enough scroll distance to fully reveal.
-              const start = vh * 0.60; // section top at ~60% down viewport = progress 0
-              const end = vh * -0.30; // section top ~30% above viewport = progress 1
-              scrollProgress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+            const duration = 1600; // ms
+            const startTime = performance.now();
+            function frame(now) {
+              const t = Math.min(1, (now - startTime) / duration);
+              scrollProgress = ease(t);
               paint();
-              ticking = false;
-            });
+              if (t < 1) {
+                requestAnimationFrame(frame);
+              } else {
+                ticking = false;
+              }
+            }
+            requestAnimationFrame(frame);
+          }
+
+          function resetReveal() {
+            scrollProgress = 0;
+            paint();
           }
 
           const refresh = function () { measure(); paint(); };
-          const resized = new ResizeObserver(function () { measure(); updateOnScroll(); });
+          const resized = new ResizeObserver(function () { measure(); });
           const seen = new IntersectionObserver(function (entries) {
-            isVisible = entries[0].isIntersecting;
-            if (isVisible) updateOnScroll();
-          }, { threshold: 0 });
+            const entry = entries[0];
+            const rect = entry.boundingClientRect;
+            const visible = Math.min(rect.height, window.innerHeight - rect.top) / rect.height;
+            if (visible >= 0.65 && !entry.target.dataset.revealed) {
+              entry.target.dataset.revealed = '1';
+              playReveal();
+            } else if (visible <= 0 && entry.target.dataset.revealed) {
+              delete entry.target.dataset.revealed;
+              resetReveal();
+            }
+          }, { threshold: [0, 0.25, 0.5, 0.65, 0.75, 1] });
 
           refresh();
           seen.observe(section);
-          window.addEventListener('scroll', updateOnScroll, { passive: true });
-          window.addEventListener('resize', function () { measure(); updateOnScroll(); });
+          window.addEventListener('resize', function () { measure(); });
           document.fonts.ready.then(function () {
             if (!canvas.isConnected) return;
             refresh();
