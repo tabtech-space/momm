@@ -1180,6 +1180,7 @@
           let scrollProgress = 0;
           let isVisible = false;
           let ticking = false;
+          let animId = null;
 
           const section = box.closest('#about') || box;
 
@@ -1253,24 +1254,32 @@
           }
 
           function playReveal() {
-            if (ticking) return;
+            if (ticking || !words.length) return;
             ticking = true;
-            const duration = 1600; // ms
+            // Progress needed so the last word's sweep finishes (wp == 1).
+            const targetProgress = Math.max(1, (words.length - 1) * WORD_STAGGER + WORD_WINDOW);
+            const duration = 2000; // ms — enough time for every word to sweep
             const startTime = performance.now();
             function frame(now) {
+              if (!ticking) return;
               const t = Math.min(1, (now - startTime) / duration);
-              scrollProgress = ease(t);
+              // Linear progress mapped to the full word-sweep range so all text reveals.
+              scrollProgress = t * targetProgress;
               paint();
               if (t < 1) {
-                requestAnimationFrame(frame);
+                animId = requestAnimationFrame(frame);
               } else {
                 ticking = false;
+                animId = null;
               }
             }
-            requestAnimationFrame(frame);
+            animId = requestAnimationFrame(frame);
           }
 
           function resetReveal() {
+            if (animId) cancelAnimationFrame(animId);
+            animId = null;
+            ticking = false;
             scrollProgress = 0;
             paint();
           }
@@ -1280,7 +1289,9 @@
           const seen = new IntersectionObserver(function (entries) {
             const entry = entries[0];
             const rect = entry.boundingClientRect;
-            const visible = Math.min(rect.height, window.innerHeight - rect.top) / rect.height;
+            const vh = window.innerHeight;
+            // Fraction of the *viewport* occupied by the section (capped at 1).
+            const visible = Math.max(0, Math.min(rect.height, vh - rect.top) / vh);
             if (visible >= 0.65 && !entry.target.dataset.revealed) {
               entry.target.dataset.revealed = '1';
               playReveal();
