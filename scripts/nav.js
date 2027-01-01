@@ -739,8 +739,8 @@
 })();
 
 // Hero Lottie — cat + UFO scene
-// Loads immediately but stays paused; only plays once the loading screen
-// dispatches `momm:enter` (i.e. the user has entered from the loader).
+// Loads immediately but stays paused; only starts once the page transition
+// after the loading screen has finished (so it lines up with the reveal).
 (function () {
   'use strict';
 
@@ -762,15 +762,35 @@
 
       function start() {
         anim.play();
-        document.removeEventListener('momm:enter', start);
+        document.removeEventListener('momm:enter', onEnter);
+        document.removeEventListener('momm:transition-end', start);
+        window.removeEventListener('momm:enter', onEnter);
+        window.removeEventListener('momm:transition-end', start);
       }
 
-      // If the loading screen is already gone, play right away.
-      if (document.getElementById('momm-loader') &&
-          (document.getElementById('momm-loader').style.display !== 'none' ||
-           !document.body.inert)) {
-        // Wait for the official enter event from the loader.
-        document.addEventListener('momm:enter', start);
+      function onEnter() {
+        // The loader itself fires a wipe/transition after momm:enter. Wait for
+        // the page-transition grid to finish revealing, then start the Lottie.
+        document.addEventListener('momm:transition-end', start, { once: true });
+        window.addEventListener('momm:transition-end', start, { once: true });
+        // Fallback: if no page transition fires within ~900 ms, play anyway.
+        window.setTimeout(function () {
+          if (anim.isPaused) start();
+        }, 1200);
+      }
+
+      // If the loading screen is still active, wait for its transition to finish.
+      const loader = document.getElementById('momm-loader');
+      const inLoaderMode = loader && loader.shadowRoot && (function () {
+        const inner = loader.shadowRoot.getElementById('loader');
+        return inner && inner.style.display !== 'none';
+      })();
+
+      if (inLoaderMode) {
+        // Loader fires momm:enter when the user clicks Enter; the page
+        // transition then plays and finishes with momm:transition-end.
+        document.addEventListener('momm:enter', onEnter, { once: true });
+        window.addEventListener('momm:enter', onEnter, { once: true });
       } else {
         start();
       }
@@ -1107,27 +1127,40 @@
     window.setTimeout(callback, DURATION_MS + 80);
   }
 
+  function finishReveal() {
+    grid.style.pointerEvents = 'none';
+    window.dispatchEvent(new CustomEvent('momm:transition-end'));
+  }
+
   function reveal() {
+    if (tiles.length === 0) {
+      finishReveal();
+      return;
+    }
     assignDelays(DURATION_MS);
     tiles.forEach(function (tile) { tile.style.opacity = '0'; });
-    window.setTimeout(function () {
-      grid.style.pointerEvents = 'none';
-    }, DURATION_MS + 80);
+    window.setTimeout(finishReveal, DURATION_MS + 80);
   }
 
   // Reveal on load — only when we arrived via a transition. Tiles start
   // covered so there's no flash of the new page, then fade out randomly.
   (function initialReveal() {
-    if (!viaTransition) return;
+    if (!viaTransition) {
+      // Direct load: still signal that any entrance-dependent effects can run.
+      finishReveal();
+      return;
+    }
+    if (tiles.length === 0) {
+      finishReveal();
+      return;
+    }
     colourTiles();
     tiles.forEach(function (tile) { tile.style.opacity = '1'; });
     assignDelays(DURATION_MS);
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         tiles.forEach(function (tile) { tile.style.opacity = '0'; });
-        window.setTimeout(function () {
-          grid.style.pointerEvents = 'none';
-        }, DURATION_MS + 80);
+        window.setTimeout(finishReveal, DURATION_MS + 80);
       });
     });
   })();
