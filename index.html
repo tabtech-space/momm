@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Momm — Home</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="styles/momm.css?v=53">
+  <link rel="stylesheet" href="styles/momm.css?v=54">
   <link rel="stylesheet" href="styles/style-guide.css?v=3">
   <script>
     window.MOMM_LOADER = {
@@ -622,11 +622,11 @@
                 <div class="home-about-heading">
                   <h2 class="heading-style heading-style-h5 home-about-title">ABOUT MOMM</h2>
                 </div>
-                <div class="home-about-text" id="home-about-text">
+                <div class="home-about-text" id="home-about-text" data-blocks="mixed" data-speed="1">
                   <p>In a world obsessed with grinding and rigid metrics, We are kids solving complex business problems,</p>
                   <p>scaling a brand doesn't have to be boring.</p>
-                  <p>We partner with passionate founders to crack the growth code through relentless innovation, original flair.</p>
-                  <p>Real breakthroughs happen when you like to have fun.</p>
+                  <p>We partner with passionate founders to crack <span class="soft">the growth code through relentless innovation, original flair.</span></p>
+                  <p class="soft">Real breakthroughs happen when you like to have fun.</p>
                 </div>
               </div>
               <div class="home-about-bottom">
@@ -1075,58 +1075,6 @@
 
 
 
-      // Home about text scroll reveal (line-by-line color change)
-      (function () {
-        const textBlock = document.getElementById('home-about-text');
-        if (!textBlock) return;
-
-        const lines = Array.from(textBlock.querySelectorAll('p'));
-        if (!lines.length) return;
-
-        function setProgress(el, progress) {
-          el.style.setProperty('--progress', Math.max(0, Math.min(1, progress)).toFixed(3));
-        }
-
-        let ticking = false;
-        let isTextBlockVisible = false;
-
-        function updateOnScroll() {
-          if (!isTextBlockVisible || ticking) return;
-          ticking = true;
-          requestAnimationFrame(function () {
-            const blockRect = textBlock.getBoundingClientRect();
-            const viewportHeight = window.innerHeight;
-            const blockTop = blockRect.top;
-            const blockHeight = blockRect.height;
-
-            // Start animating when the block enters the viewport and finish when it leaves
-            const start = viewportHeight * 0.75;
-            const end = viewportHeight * 0.25;
-            const range = start - end;
-
-            lines.forEach(function (line, index) {
-              const lineRect = line.getBoundingClientRect();
-              const lineCenter = lineRect.top + lineRect.height / 2;
-              const baseProgress = (start - lineCenter) / range;
-              const stagger = index * 0.12;
-              setProgress(line, baseProgress - stagger);
-            });
-            // Also update when block is visible but no scroll frame fires (e.g. resize)
-            ticking = false;
-          });
-        }
-
-        const textObserver = new IntersectionObserver(function (entries) {
-          isTextBlockVisible = entries[0].isIntersecting;
-          if (isTextBlockVisible) updateOnScroll();
-        }, { threshold: 0 });
-        textObserver.observe(textBlock);
-
-        window.addEventListener('scroll', updateOnScroll, { passive: true });
-        window.addEventListener('resize', updateOnScroll);
-        updateOnScroll();
-      })();
-
       // Home Instagram slider
       (function () {
         const marqueeTrack = document.querySelector('.instagram-marquee-track');
@@ -1198,6 +1146,131 @@
           // Set initial shape (invisible until hover)
           setRandomShape(card);
         });
+      })();
+
+      // MOMM colour-block text reveal (about section)
+      (function () {
+        const MIXED = ['#ffd400', '#2ec4ff', '#ff6bff', '#7bf23a', '#ff8a00'];
+        const ONE = { yellow: '#ffd400', blue: '#2ec4ff', pink: '#ff6bff', green: '#7bf23a', orange: '#ff8a00' };
+        const START = 0.2, GAP = 0.13, PAD = 6;
+        const ease = function (v) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, v)), 3); };
+
+        function setUp(box) {
+          if (box.dataset.blocksReady) return;
+          box.dataset.blocksReady = '1';
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+          const one = ONE[box.dataset.blocks], speed = parseFloat(box.dataset.speed) || 1;
+          let cover = box.dataset.cover;
+          for (let n = box; n && !cover; n = n.parentElement) {
+            const c = window.getComputedStyle(n).backgroundColor;
+            if (c !== 'transparent' && !/^rgba\(.*, 0\)$/.test(c)) cover = c;
+          }
+          cover = cover || '#fff';
+
+          if (window.getComputedStyle(box).position === 'static') box.style.position = 'relative';
+          const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+          canvas.setAttribute('aria-hidden', 'true');
+          canvas.style.cssText = 'position:absolute;left:' + (-PAD) + 'px;top:' + (-PAD) + 'px;max-width:none;margin:0;pointer-events:none';
+          box.appendChild(canvas);
+
+          let words = [], t = 0, end = 1, last = 0, width = 0, height = 0;
+
+          function measure() {
+            width = box.offsetWidth + PAD * 2;
+            height = box.offsetHeight + PAD * 2;
+            canvas.width = width * 2;
+            canvas.height = height * 2;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            const at = canvas.getBoundingClientRect();
+            const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+            words = [];
+            for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+              const cs = window.getComputedStyle(node.parentElement);
+              const size = parseFloat(cs.fontSize);
+              const re = /\S+/g;
+              ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily;
+              const m = ctx.measureText('Hgd');
+              for (let hit = re.exec(node.data); hit; hit = re.exec(node.data)) {
+                const range = document.createRange();
+                range.setStart(node, hit.index);
+                range.setEnd(node, hit.index + hit[0].length);
+                const q = range.getClientRects()[0];
+                if (!q) continue;
+                const base = q.top - at.top + (q.height * m.fontBoundingBoxAscent) / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+                const top = base - m.actualBoundingBoxAscent - size * 0.08;
+                const i = words.length;
+                words.push({
+                  x: q.left - at.left - 1,
+                  y: top,
+                  w: q.width + 2,
+                  h: base + m.actualBoundingBoxDescent + size * 0.05 - top,
+                  at: START + i * GAP,
+                  front: one || MIXED[i % 5],
+                  back: one ? '#000' : MIXED[(i + 2) % 5]
+                });
+              }
+            }
+            end = START + Math.max(0, words.length - 1) * GAP + 0.5;
+          }
+
+          function paint() {
+            ctx.setTransform(2, 0, 0, 2, 0, 0);
+            ctx.clearRect(0, 0, width, height);
+            words.forEach(function (w) {
+              const s = t - w.at;
+              const lead = ease(s / 0.16);
+              const full = ease((s - 0.04) / 0.16);
+              const out = ease((s - 0.26) / 0.16);
+              const tail = ease((s - 0.3) / 0.16);
+              if (tail >= 1) return;
+              if (lead < 1) {
+                ctx.fillStyle = cover;
+                ctx.fillRect(w.x - 2, w.y - 3, w.w + 4, w.h + 6);
+              }
+              const bar = function (color, a, b) {
+                if (b > a) {
+                  ctx.fillStyle = color;
+                  ctx.fillRect(w.x + w.w * a, w.y, w.w * (b - a), w.h);
+                }
+              };
+              if (out <= 0) {
+                bar(w.back, 0, lead);
+                bar(w.front, 0, full);
+              } else {
+                bar(w.back, tail, 1);
+                bar(w.front, out, 1);
+              }
+            });
+          }
+
+          const refresh = function () { measure(); paint(); };
+          const resized = new ResizeObserver(refresh);
+          function tick(now) {
+            t += last ? Math.min(0.1, (now - last) / 1000) * speed : 0;
+            last = now;
+            if (t >= end) { resized.disconnect(); canvas.remove(); return; }
+            paint();
+            requestAnimationFrame(tick);
+          }
+          const play = function () { requestAnimationFrame(tick); };
+
+          refresh();
+          document.fonts.ready.then(function () {
+            if (!canvas.isConnected) return;
+            refresh();
+            resized.observe(box);
+            const seen = new IntersectionObserver(function (entries) {
+              if (!entries.some(function (e) { return e.isIntersecting; })) return;
+              seen.disconnect();
+              if (document.body.inert) window.addEventListener('momm:enter', play, { once: true }); else play();
+            }, { rootMargin: '0px 0px -20% 0px' });
+            seen.observe(box);
+          });
+        }
+
+        document.querySelectorAll('[data-blocks]').forEach(setUp);
       })();
     });
   </script>
