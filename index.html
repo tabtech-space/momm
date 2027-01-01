@@ -1153,8 +1153,8 @@
         const MIXED = ['#ffd400', '#2ec4ff', '#ff6bff', '#7bf23a', '#ff8a00'];
         const ONE = { yellow: '#ffd400', blue: '#2ec4ff', pink: '#ff6bff', green: '#7bf23a', orange: '#ff8a00' };
         const PAD = 6;
-        const WORD_STAGGER = 0.04; // each word starts its reveal 4% later in scroll
-        const WORD_WINDOW = 0.55;  // each word's reveal sweep takes 55% of scroll range
+        const WORD_STAGGER = 0.025; // each word starts its reveal 2.5% later in scroll
+        const WORD_WINDOW = 0.35;  // each word's reveal sweep takes 35% of scroll range
         const ease = function (v) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, v)), 3); };
 
         function setUp(box) {
@@ -1258,11 +1258,12 @@
             requestAnimationFrame(function () {
               const rect = section.getBoundingClientRect();
               const vh = window.innerHeight;
-              // Reveal starts when the About section top is in the lower half of
-              // the viewport (your first screenshot) and finishes by the time it
-              // reaches the upper area of the viewport (your second screenshot).
+              // Reveal starts when the About section top is in the lower half
+              // of the viewport, and finishes only once the section has scrolled
+              // well past center so every word (including the last lines) has
+              // enough scroll distance to fully reveal.
               const start = vh * 0.60; // section top at ~60% down viewport = progress 0
-              const end = vh * 0.10;   // section top at ~10% down viewport = progress 1
+              const end = vh * -0.30; // section top ~30% above viewport = progress 1
               scrollProgress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
               paint();
               ticking = false;
