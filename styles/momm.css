@@ -1,4 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+/* Fonts: Times New Roman (headings) + M PLUS MTYPE 1 (body), self-hosted. */
+@font-face {
+  font-family: "Times New Roman";
+  src: local("Times New Roman");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Times New Roman";
+  src: local("Times New Roman Italic"), local("Times New Roman");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Times New Roman";
+  src: local("Times New Roman Bold"), local("Times New Roman");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "mplus-mtype-1";
+  src: url("../assets/fonts/mplus-mtype-1-thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "mplus-mtype-1";
+  src: url("../assets/fonts/mplus-mtype-1-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "mplus-mtype-1";
+  src: url("../assets/fonts/mplus-mtype-1-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "mplus-mtype-1";
+  src: url("../assets/fonts/mplus-mtype-1-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "mplus-mtype-1";
+  src: url("../assets/fonts/mplus-mtype-1-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* ==============================
@@ -40,26 +96,28 @@
   --color--border-primary: var(--color--neutral-300);
 
   /* Typography */
-  --font-family--primary: Georgia, "Times New Roman", serif;
-  --font-family--secondary: "Instrument Serif", Georgia, serif;
-  --font-family--heading: "Instrument Serif", Georgia, serif;
+  --font-family--primary: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  --font-family--secondary: "Times New Roman", Georgia, serif;
+  --font-family--heading: "Times New Roman", Georgia, serif; /* = Times New Roman for all headings */
 
   /* Fixed rem type tokens. Scaling is achieved via the root font-size, so every
-     rem-based value zooms proportionally like a canvas. */
-  --font-size--huge: 6rem;
-  --font-size--xxlarge: 3.5rem;
-  --font-size--xlarge: 2.375rem;
-  --font-size--large: 1.75rem;
-  --font-size--medium: 1.25rem;
-  --font-size--regular: 1rem;
-  --font-size--small: 0.875rem;
-  --font-size--tiny: 0.75rem;
+     rem-based value zooms proportionally like a canvas.
+     Calibrated for Junicode (serif, wider/taller) + M PLUS 1p (body, larger
+     x-height) — sizes reduced vs the old Georgia/Instrument metrics. */
+  --font-size--huge: 5rem;
+  --font-size--xxlarge: 3rem;
+  --font-size--xlarge: 2rem;
+  --font-size--large: 1.5rem;
+  --font-size--medium: 1.125rem;
+  --font-size--regular: 0.9375rem;
+  --font-size--small: 0.8125rem;
+  --font-size--tiny: 0.6875rem;
 
-  --line-height--tiny: 1.25;
+  --line-height--tiny: 1.3;
   --line-height--small: 1.4;
-  --line-height--regular: 1.32;
-  --line-height--medium: 1.3;
-  --line-height--large: 1.0;
+  --line-height--regular: 1.45;
+  --line-height--medium: 1.35;
+  --line-height--large: 1.02;
 
   --font-weight--light: 300;
   --font-weight--normal: 400;
@@ -309,10 +367,10 @@ button {
 .heading-style-h1,
 h1 {
   font-family: var(--font-family--heading);
-  font-size: 5.625rem;
-  line-height: 1;
+  font-size: 4.6rem;
+  line-height: 1.06;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: 0;
   leading-trim: cap-height;
   color: #111111;
@@ -322,9 +380,9 @@ h1 {
 h2 {
   font-family: var(--font-family--heading);
   font-size: var(--font-size--xxlarge);
-  line-height: 1.1;
+  line-height: 1.12;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: 0;
   leading-trim: cap-height;
   color: #111111;
@@ -356,7 +414,7 @@ h4 {
 
 .heading-style-h5,
 h5 {
-  font-family: var(--font-family--primary);
+  font-family: var(--font-family--heading);
   font-size: var(--font-size--medium);
   line-height: var(--line-height--regular);
   font-weight: 400;
@@ -369,7 +427,7 @@ h5 {
 
 .heading-style-h6,
 h6 {
-  font-family: var(--font-family--primary);
+  font-family: var(--font-family--heading);
   font-size: var(--font-size--regular);
   line-height: var(--line-height--regular);
   font-weight: 400;
@@ -380,7 +438,7 @@ h6 {
 }
 
 .text-size-large {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   line-height: var(--line-height--medium);
 }
 
@@ -409,7 +467,7 @@ h6 {
 }
 
 .text-style-italic {
-  font-style: italic;
+  font-style: normal;
 }
 
 .text-style-muted {
@@ -418,7 +476,7 @@ h6 {
 
 .text-style-allcaps {
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.01em;
 }
 
 .text-style-nowrap {
@@ -433,7 +491,7 @@ h6 {
 .text-style-quote {
   border-left: 0.25rem solid var(--color--border-primary);
   padding-left: var(--spacing--small);
-  font-style: italic;
+  font-style: normal;
 }
 
 .text-style-1line,
@@ -1386,7 +1444,7 @@ h6 {
 .text-rich-text blockquote {
   border-left: 0.25rem solid var(--color--border-primary);
   padding-left: var(--spacing--small);
-  font-style: italic;
+  font-style: normal;
 }
 
 .text-rich-text ul {
@@ -1422,9 +1480,12 @@ h6 {
   display: grid;
   grid-template-columns: 1fr minmax(20rem, 52.75rem);
   align-items: flex-start;
-  gap: var(--spacing--large);
-  padding-top: 8.4375rem;
-  padding-bottom: 11.875rem;
+  gap: clamp(2rem, 8vw, 6rem);
+  /* Fixed 92vh height (next section peeks); text nudged down via inner
+     margin so the animation scene stays anchored. */
+  min-height: calc(92vh - 64px);
+  padding-top: clamp(5rem, 10vh, 8.5rem);
+  padding-bottom: clamp(4rem, 10vh, 8.5rem);
   overflow: hidden;
 }
 
@@ -1435,6 +1496,9 @@ h6 {
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
+  padding-top: 0.75rem;
+  font-size: 0.82em;
+  line-height: 1.32;
 }
 
 .hero-left .text-size-regular {
@@ -1446,8 +1510,21 @@ h6 {
   z-index: 9;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  /* The grouped text block sits flush with the container/nav right edge */
+  align-items: flex-end;
   gap: 2rem;
+}
+
+/* One grouped block: heading, paragraph and buttons share a single
+   left edge and stay left-aligned inside it. Width matches the heading's
+   natural 2-line measure so no line breaks change. */
+.hero-right-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 44.5rem;
+  max-width: 100%;
+  text-align: left;
 }
 
 /* Animated scene (1440x875 frame) resting on the hero's bottom edge.
@@ -1460,41 +1537,61 @@ h6 {
    The frame has 19 units of empty space under its ground line, so it is pulled
    down by that amount to lay the ground line on the hero's bottom edge. The
    empty top of the frame is clipped by .section-hero. */
-.hero-lottie,
-.hero-ground {
+.hero-component {
+  z-index: 2; /* content always above the animated scene behind it */
+}
+
+/* Hero content placement — matches Figma 776:152: title / 32px / paragraph /
+   32px / buttons, left label top-aligned with the headline. Text pushed
+   down from the top without moving the background animation. */
+.hero-right h1 { text-transform: lowercase; }
+.hero-right h1 em { font-style: italic; }
+.hero-right { gap: 2rem; margin-top: 6rem; }
+.hero-right h1 { line-height: 0.92; }
+.hero-left { margin-top: 5.25rem; }
+
+/* Scene sized from its height only (1440x875 frame), never taller than the
+   hero section, so the full animation — UFO dome to ground — is always
+   visible with no top/bottom clipping at any screen size. Height is capped
+   to the section height minus the nav; width follows the frame ratio and
+   can overflow sideways (hidden by the section). The svg preserves the
+   frame aspect ratio, so nothing is ever stretched. */
+.hero-lottie {
   position: absolute;
-  right: 0;
+  left: 50%;
   bottom: 0;
-  left: 0;
-  height: 52.2569rem;
-  margin-bottom: -1.1347rem;
+  transform: translateX(-50%);
+  height: 100%;
+  max-height: calc(92vh - 64px);
+  aspect-ratio: 1440 / 875;
+  width: auto;
+  z-index: 1;
   pointer-events: none;
 }
 
-.hero-lottie {
-  z-index: 1;
-  width: min(94.6rem, 100%);
-  margin-right: auto;
-  margin-left: auto;
-}
-
-/* Ground line for the parts of the hero's bottom edge the scene does not reach.
-   It uses the same frame and scaling as the scene, and copies the scene's own
-   ground line exactly (colour, thickness and position), so the two join seamlessly. */
+/* Ground line: a plain div living INSIDE the scene container (.hero-lottie),
+   so it shares the scene's box. JS (nav.js) sets its top/height each round
+   to match the animation's own ground line exactly, then stretches it full
+   width (100vw) so it always aligns in placement AND thickness. */
 .hero-ground {
+  position: absolute;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background-color: #3c3c3c;
   z-index: 0;
-  display: block;
-  width: 100%;
+  pointer-events: none;
 }
 
 .hero-lottie svg {
   display: block;
   width: 100%;
   height: 100%;
+  /* Lift and shift right to clear the headline while keeping the ground locked */
+  transform: translate(8%, -5%);
 }
 
 .hero-para {
-  font-family: var(--font-family--secondary);
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-style: normal;
 }
 
@@ -1511,7 +1608,7 @@ h6 {
   justify-content: center;
   gap: 0.375rem;
   padding: 0.5625rem 1rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 132%;
@@ -1596,7 +1693,7 @@ h6 {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing--tiny);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: 1rem;
@@ -1683,7 +1780,7 @@ h6 {
 }
 
 .nav_status-text {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: 1rem;
@@ -1713,7 +1810,7 @@ h6 {
   align-items: center;
   gap: 0.375rem;
   padding: 0.5625rem 1rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 132%;
@@ -1797,14 +1894,14 @@ h6 {
 }
 
 .footer-intro-title {
-  font-family: var(--font-family--primary);
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 1.25rem;
   line-height: var(--line-height--regular);
   color: #111111;
 }
 
 .footer-intro-body {
-  font-family: var(--font-family--primary);
+  font-family: var(--font-family--heading);
   font-size: var(--font-size--regular);
   line-height: var(--line-height--regular);
   color: #787878;
@@ -1818,7 +1915,7 @@ h6 {
 }
 
 .footer-column-title {
-  font-family: var(--font-family--primary);
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 1.25rem;
   line-height: 1;
   font-weight: var(--font-weight--normal);
@@ -1907,7 +2004,7 @@ h6 {
 }
 
 .footer-studio-text {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 10.8rem;
   line-height: 0.85;
   font-weight: 400;
@@ -2049,7 +2146,7 @@ h6 {
 }
 
 .logo-heading {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 1.25rem;
   line-height: 1.32;
   font-weight: 400;
@@ -2167,10 +2264,11 @@ h6 {
 .brand-card_bg {
   position: absolute;
   z-index: 0;
-  top: -0.25rem;
-  left: -0.25rem;
-  width: calc(100% + 1rem);
-  height: calc(100% + 1rem);
+  top: -0.125rem;
+  left: -0.125rem;
+  width: calc(100% + 0.25rem);
+  height: calc(100% + 0.25rem);
+  overflow: hidden;
   transform: scale(0.99);
   opacity: 0;
   pointer-events: none;
@@ -2210,7 +2308,7 @@ h6 {
 }
 
 .brand-card_title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 1.5rem;
   line-height: 1.1;
   font-weight: 400;
@@ -2221,7 +2319,7 @@ h6 {
 @media (max-width: 991px) {
   .brand-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing--small);
   }
 }
@@ -2290,12 +2388,13 @@ h6 {
 .work-preview-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  /* Exact uploaded GIF dimensions (360x474) so the preview shows the
+     whole GIF at its natural proportions, uncropped. */
+  aspect-ratio: 360 / 474;
   border-radius: var(--radius--medium);
   overflow: hidden;
   background-color: #f3f3f3;
   pointer-events: auto;
-  max-height: calc(4 * 5.6rem);
 }
 
 .work-preview-image,
@@ -2325,6 +2424,22 @@ h6 {
   opacity: 0;
   pointer-events: none;
 }
+
+/* Shader transition between two work cards (WebGL pixel-dissolve, nav.js) */
+.work-preview-image.is-back {
+  visibility: hidden;
+}
+
+.work-preview-shader {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
 
 .work-lightbox_modal {
   position: fixed;
@@ -2436,7 +2551,7 @@ h6 {
 }
 
 .work-detail_title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-size: var(--font-size--large);
   line-height: 1;
   font-weight: 400;
@@ -2495,7 +2610,7 @@ h6 {
 
 .work-detail_client,
 .work-detail_year {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-size: 1rem;
 }
 
@@ -2700,7 +2815,7 @@ h6 {
 }
 
 .testimonial-top_text .heading-style {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Times New Roman", Georgia, serif;
 }
 
 .testimonial-top_arrows--mobile {
@@ -2716,7 +2831,7 @@ h6 {
 .testimonial-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--spacing--medium);
 }
 
@@ -2728,7 +2843,7 @@ h6 {
 }
 
 .testimonial-top_text .testimonial-label {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-size: 1.25rem;
   line-height: 1.32;
   font-weight: 400;
@@ -2738,9 +2853,9 @@ h6 {
 }
 
 .testimonial-top_text .heading-style {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 3.5rem;
-  line-height: 1;
+  line-height: 1.05;
   font-weight: 400;
   font-style: normal;
   color: #111111;
@@ -2752,17 +2867,33 @@ h6 {
 }
 
 .testimonial-top_shape {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  width: 12.4375rem;
+  aspect-ratio: 1 / 1;
 }
 
-.testimonial-top_shape img {
+/* Stack of face images that crossfade in sync with the active testimonial slide */
+.testimonial-top_shape .testimonial-face {
+  position: absolute;
+  inset: 0;
   display: block;
-  width: 12.4375rem;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.testimonial-top_shape .testimonial-face.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
 }
 
 .testimonial-top_arrows {
@@ -2772,48 +2903,117 @@ h6 {
 }
 
 .testimonial-arrow {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
-  color: #ffffff;
-  background-color: #00000033;
-  border: none;
-  border-radius: 0.25rem;
+  color: var(--arrow-icon, #ffffff);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
   cursor: pointer;
-  transition: background-color 0.25s ease;
+  --arrow-step: 3px;
+  --arrow-face: #E5322D;
+  --arrow-border: #000000;
+  --arrow-icon: #ffffff;
+  --arrow-hover-face: #c41e1e;
+  --arrow-active-face: #a31818;
+  /* Stepped pixel corners: two 3px notches per corner */
+  clip-path: polygon(
+    0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+  transition: transform 0.08s steps(1), color 0.15s ease;
 }
 
-.testimonial-arrow.is-next {
-  background-color: #E5322D;
+/* Pixel border + face: the border is the stepped silhouette, the face is
+   three overlapping rectangles that leave a 3px stepped outline visible. */
+.testimonial-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    /* central face */
+    linear-gradient(var(--arrow-face), var(--arrow-face)) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat,
+    /* vertical bar bridging top/bottom notches */
+    linear-gradient(var(--arrow-face), var(--arrow-face)) 3px 9px / calc(100% - 6px) calc(100% - 18px) no-repeat,
+    /* horizontal bar bridging left/right notches */
+    linear-gradient(var(--arrow-face), var(--arrow-face)) 9px 3px / calc(100% - 18px) calc(100% - 6px) no-repeat,
+    var(--arrow-border);
+  transition: background 0.15s ease;
 }
 
-.testimonial-arrow:hover {
-  background-color: #000000;
+/* Hover: darker red face and nudge icon in the arrow's direction */
+.testimonial-arrow:is(:hover, :focus-visible)::before {
+  background:
+    linear-gradient(var(--arrow-hover-face), var(--arrow-hover-face)) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat,
+    linear-gradient(var(--arrow-hover-face), var(--arrow-hover-face)) 3px 9px / calc(100% - 6px) calc(100% - 18px) no-repeat,
+    linear-gradient(var(--arrow-hover-face), var(--arrow-hover-face)) 9px 3px / calc(100% - 18px) calc(100% - 6px) no-repeat,
+    var(--arrow-border);
 }
 
-.testimonial-arrow.is-next:hover {
-  background-color: #000000;
+/* Active / pressed: darker face and a tiny downward/rightward pixel shift */
+.testimonial-arrow:active {
+  transform: translate(1px, 1px);
+}
+
+.testimonial-arrow:active::before {
+  background:
+    linear-gradient(var(--arrow-active-face), var(--arrow-active-face)) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat,
+    linear-gradient(var(--arrow-active-face), var(--arrow-active-face)) 3px 9px / calc(100% - 6px) calc(100% - 18px) no-repeat,
+    linear-gradient(var(--arrow-active-face), var(--arrow-active-face)) 9px 3px / calc(100% - 18px) calc(100% - 6px) no-repeat,
+    var(--arrow-border);
+}
+
+/* Directional icon nudge on hover */
+.testimonial-arrow.is-prev:is(:hover, :focus-visible) svg {
+  transform: translateX(-2px);
+}
+
+.testimonial-arrow.is-next:is(:hover, :focus-visible) svg {
+  transform: translateX(2px);
+}
+
+/* Focus ring outside the pixel shape */
+.testimonial-arrow:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+/* Disabled / swiper-locked state */
+.testimonial-arrow.swiper-button-disabled,
+.testimonial-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .testimonial-arrow svg {
   display: block;
   width: 1rem;
   height: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
 }
 
 .testimonial-bottom {
   width: 100%;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .testimonial-slider {
   width: 100%;
   padding-bottom: var(--spacing--small);
-  overflow: unset !important;
+  overflow: hidden;
   touch-action: pan-y;
+  /* Keep the slider's horizontal drag from pulling the page sideways on trackpads */
+  overscroll-behavior-x: contain;
 }
 
 .testimonial-slider .swiper-wrapper {
@@ -2846,7 +3046,8 @@ h6 {
 /* Pixel hover: blue background + light squares pop in (staggered via --pixel-delay) */
 .testimonial-card:hover,
 .testimonial-card:focus-within {
-  background-color: #33bef6;
+  /* Randomised from the site color bank by JS on hover (see index.html). */
+  background-color: var(--testimonial-hover-bg, #2ec4ff);
 }
 
 .testimonial-pixels {
@@ -2854,21 +3055,22 @@ h6 {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* Clip edge pixels here so they cannot create scrollable overflow on the
+     card, which would trap wheel scrolling over hovered cards. */
+  overflow: hidden;
 }
 
 .testimonial-pixel {
   position: absolute;
+  background-color: rgba(255, 255, 255, 0.17);
   opacity: 0;
-  transform: scale(0.55);
-  transition:
-    opacity 0.3s ease var(--pixel-delay, 0s),
-    transform 0.35s ease var(--pixel-delay, 0s);
+  /* Pop instantly per-pixel with stagger — no smooth scale */
+  transition: opacity 0s steps(1, end) var(--pixel-delay, 0s);
 }
 
 .testimonial-card:hover .testimonial-pixel,
 .testimonial-card:focus-within .testimonial-pixel {
   opacity: 1;
-  transform: scale(1);
 }
 
 .testimonial-card-content-top,
@@ -2914,13 +3116,12 @@ h6 {
 }
 
 .testimonial-quote {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
-  font-size: 1.25rem;
-  line-height: 132%;
-  letter-spacing: 0;
-  leading-trim: cap-height;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   color: #111111;
 }
 
@@ -2930,7 +3131,7 @@ h6 {
   align-items: center;
   gap: 0.25rem;
   padding: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.32;
@@ -2944,7 +3145,7 @@ h6 {
 
 .testimonial-quote-more {
   display: none;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: 1rem;
@@ -2979,7 +3180,7 @@ h6 {
 }
 
 .testimonial-author_name {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 1rem;
   font-weight: 400;
   font-style: normal;
@@ -2988,7 +3189,7 @@ h6 {
 }
 
 .testimonial-author_role {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   font-style: normal;
@@ -3061,11 +3262,12 @@ h6 {
 }
 
 .home-about-text {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-weight: 400;
   font-style: normal;
   font-size: 2.375rem;
-  line-height: 100%;
+  /* >100% so ascenders/descenders don't collide or clip between lines */
+  line-height: 118%;
   letter-spacing: 0;
   leading-trim: none;
   color: #787878;
@@ -3073,35 +3275,25 @@ h6 {
 
 .home-about-text p {
   margin: 0 0 0.5em;
+  /* Keep first-line ascenders / last-line descenders inside the paragraph's
+     background-clip: text painting box so glyph tops/bottoms aren't cut. */
+  padding: 0.12em 0;
 }
 
 .home-about-text p:last-child {
   margin-bottom: 0;
 }
 
-/* Scroll-driven line-by-line color reveal */
-.home-about-text p {
-  --progress: 0;
-  background: linear-gradient(
-    to right,
-    #000000 calc(var(--progress) * 100%),
-    #787878 calc(var(--progress) * 100%)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+/* Pre-JS gate for the colour-block reveal (colorBlockReveal in index.html):
+   text stays hidden from first paint until JS wraps its words (the script in
+   <head> adds .about-pending; JS adds .is-ready once wrapped). The reveal
+   itself is driven entirely by that function's inline styles/animations. */
+html.about-pending .home-about-text {
+  visibility: hidden;
 }
 
-.home-about-text p.is-revealed {
-  --progress: 1;
-  transition: --progress 0.8s ease-out;
-}
-
-@supports not (transition: --progress) {
-  .home-about-text p {
-    transition: background 0.8s ease-out;
-  }
+html.about-pending .home-about-text.is-ready {
+  visibility: visible;
 }
 
 .home-about-bottom {
@@ -3219,7 +3411,7 @@ h6 {
 
 .contact-label,
 .contact-email {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
   font-size: 1.25rem;
   font-weight: 400;
   font-style: normal;
@@ -3250,7 +3442,7 @@ h6 {
 }
 
 .contact-text {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Times New Roman", Georgia, serif;
   font-size: 1.25rem;
   font-weight: 400;
   font-style: normal;
@@ -3491,6 +3683,25 @@ h6 {
   object-fit: cover;
 }
 
+/* Auto-feed items (scripts/instagram-feed.js): whole tile links to the post */
+.instagram-feed-item {
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.instagram-feed-item img {
+  transition: transform 0.5s ease;
+}
+
+.instagram-feed-item:hover img {
+  transform: scale(1.03);
+}
+
+.instagram-feed-item:hover .instagram-video-play {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
 /* ==============================
    MOBILE-ONLY OVERRIDES
    ============================== */
@@ -3530,12 +3741,26 @@ h6 {
     gap: var(--spacing--small);
   }
 
+  /* Full-width on small screens so the heading wraps inside the viewport
+     instead of overflowing at its fixed desktop measure. */
+  .hero-right {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero-right-inner {
+    width: 100%;
+  }
+
   /* The hero is tall enough on small screens, so here the scene scales evenly. */
-  .hero-lottie,
-  .hero-ground {
+  .hero-lottie {
     height: auto;
     aspect-ratio: 1440 / 875;
     margin-bottom: -1.3194%;
+  }
+
+  .hero-ground {
+    height: calc(1.2225 / 875 * 100% + 1px);
   }
 
   .heading-style-h1,
@@ -3641,12 +3866,12 @@ h6 {
   }
 
   .footer-intro-title {
-    font-family: "Instrument Serif", Georgia, serif;
+    font-family: "Times New Roman", Georgia, serif;
     line-height: 1;
   }
 
   .footer-intro-body {
-    font-family: "Instrument Serif", Georgia, serif;
+    font-family: "Times New Roman", Georgia, serif;
     line-height: 1.3;
   }
 
@@ -3675,7 +3900,7 @@ h6 {
 
   .footer-column.footer-hours-mobile .footer-hours {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
     line-height: 1.32;
     color: #111111;
   }
@@ -3741,4 +3966,1527 @@ h6 {
     padding-top: var(--spacing--small);
     border-top: 1px solid #0000001A;
   }
+}
+
+/* ==============================
+   CASE STUDY (modelled on koto.com/projects/aws)
+   Dark page: hero media card, title/meta block, labelled chapters
+   (eyebrow -> lead statement -> body -> full-width media), sticky
+   chapter bar. Used by case-study.html (Bubble me).
+   ============================== */
+.case-study {
+  background-color: #000000;
+  color: #f5f5f5;
+}
+
+.case-hero-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.case-hero-media video,
+.case-hero-media img,
+.case-media img,
+.case-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-hero-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1;
+  padding: 0.9em 1.1em;
+}
+
+.case-title {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0;
+}
+
+.case-strapline {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  color: #9e9e9e;
+  margin: 0.35rem 0 0;
+}
+
+.case-meta {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9e9e9e;
+  margin: 1.25rem 0 0;
+}
+
+.case-intro {
+  max-width: 52rem;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #cfcfcf;
+}
+
+.case-intro p { margin: 0 0 1rem; }
+
+.case-section {
+  scroll-margin-top: 7rem;
+}
+
+.case-eyebrow {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9e9e9e;
+  margin: 0 0 1rem;
+}
+
+.case-lead {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 400;
+  color: #ffffff;
+  max-width: 48rem;
+  margin: 0 0 1.25rem;
+}
+
+.case-body {
+  max-width: 44rem;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #bdbdbd;
+}
+
+.case-body p { margin: 0 0 1rem; }
+
+.case-media {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.case-media--wide { aspect-ratio: 16 / 9; }
+.case-media--portrait { aspect-ratio: 3 / 4; }
+.case-media--std { aspect-ratio: 4 / 3; }
+
+.case-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.case-panel {
+  background-color: #161616;
+  border-radius: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.case-panel-chip {
+  display: table;
+  margin: 0 auto 1.25rem;
+  background-color: #262626;
+  color: #cfcfcf;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+}
+
+.case-panel-text {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.3;
+  text-align: center;
+  color: #e0e0e0;
+  max-width: 44rem;
+  margin: 0 auto 2rem;
+}
+
+.case-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.case-quote {
+  background-color: #050505;
+  border: 1px solid #222222;
+  border-radius: 0.75rem;
+  text-align: center;
+  padding: clamp(5rem, 14vw, 11rem) 2rem;
+}
+
+.case-quote-text {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.case-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 2rem;
+}
+
+.case-next a { color: #f5f5f5; }
+
+.case-chapter-bar {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9e9e9e;
+}
+
+.case-chapter-bar .case-chapter-project {
+  padding: 0.7rem 0.9rem;
+  border-right: 1px solid #333333;
+  color: #f5f5f5;
+}
+
+.case-chapter-bar .case-chapter-current {
+  padding: 0.7rem 0.9rem;
+  color: #ffd400;
+}
+
+/* Sticky left rail + two-column chapter layout (Koto-style, desktop) */
+.case-sections .case-section {
+  padding: 3rem 0;
+  scroll-margin-top: 7rem;
+}
+
+.case-sections .case-section:first-child {
+  padding-top: 0;
+}
+
+.case-rail {
+  display: none;
+}
+
+.case-rail {
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.case-rail .case-meta {
+  color: #666666;
+}
+
+.case-rail-title {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: #000000;
+  margin: 0;
+}
+
+.case-rail-strapline {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: #555555;
+  margin: 0.3rem 0 0;
+}
+
+.case-rail-nav {
+  margin-top: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.case-rail-link {
+  position: relative;
+  padding-left: 1.15em;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #555555;
+  text-decoration: none;
+}
+
+.case-rail-link.is-active {
+  color: #000000;
+}
+
+.case-rail-link.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background-color: #000000;
+}
+
+@media (min-width: 1024px) {
+  .case-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: stretch;
+  }
+
+  /* Full-height sticky rail filling the left column for the whole scroll */
+  .case-rail {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 96px;
+    height: calc(100vh - 112px);
+  }
+
+  .case-rail .hero-button {
+    margin-top: 2.5rem;
+    align-self: flex-start;
+  }
+
+  .case-sections .case-lead,
+  .case-sections .case-body {
+    margin-left: 14%;
+  }
+}
+
+@media (max-width: 767px) {
+  .case-pair,
+  .case-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .case-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .case-hero-media { aspect-ratio: 4 / 3; }
+}
+
+/* Case study v2 (attached MOMM mock): swatches, Aa/icon grid, pixel
+   editor, motion panels, browser mock, next-project strip. */
+.case-mobile-head { display: block; }
+@media (min-width: 1024px) {
+  .case-mobile-head { display: none; }
+}
+
+.case-hero-media--wide { aspect-ratio: 21 / 9; }
+
+/* Pixel hero scene composed from the homepage pixel SVGs (UFO + cats). */
+.case-hero-scene {
+  background: linear-gradient(180deg, #8fd8f2 0%, #bfeef7 55%, #fff3b0 100%);
+}
+
+.case-hero-scene::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: repeating-linear-gradient(
+    90deg,
+    #2ec4ff 0 36px,
+    #ff6bff 36px 72px,
+    #ffd400 72px 108px,
+    #7bf23a 108px 144px,
+    #ff8a00 144px 180px
+  );
+}
+
+.case-hero-logo {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  z-index: 3;
+  font-family: "Times New Roman", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  color: #000000;
+}
+
+.case-hero-logo sup { font-size: 0.35em; vertical-align: super; }
+
+.case-hero-scene img.case-hero-ufo {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 82%;
+  width: auto;
+  object-fit: contain;
+}
+
+.case-hero-cat {
+  position: absolute;
+  left: 6%;
+  bottom: 13%;
+  height: 52%;
+  width: auto;
+  object-fit: contain;
+}
+
+.case-hero-cat2 {
+  position: absolute;
+  right: 10%;
+  bottom: 13%;
+  height: 38%;
+  width: auto;
+  object-fit: contain;
+}
+@media (max-width: 767px) {
+  .case-hero-media--wide { aspect-ratio: 16 / 9; }
+}
+
+.case-caption {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #8a8a8a;
+  margin: 0.6rem 0 0;
+}
+
+.case-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 320px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.case-swatch {
+  position: relative;
+}
+
+.case-swatch span {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.55rem;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #000000;
+}
+
+.case-aa-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 0.75rem;
+}
+
+.case-aa-panel {
+  background-color: #ffffff;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+
+.case-aa-panel span {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 1;
+}
+
+.case-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.4rem;
+}
+
+.case-icon-grid i {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-size: 1.1rem;
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.case-tag {
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.85rem;
+  color: #000000;
+}
+
+.case-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.case-stickers img { width: 15%; min-width: 90px; }
+.case-stickers img:nth-child(odd) { transform: rotate(-5deg); }
+.case-stickers img:nth-child(even) { transform: rotate(4deg); }
+
+.case-poster {
+  background-color: #ffd400;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: stretch;
+}
+
+.case-poster-text {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 4.25rem);
+  line-height: 1.05;
+  color: #000000;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  align-self: center;
+}
+
+.case-poster-media { min-height: 260px; }
+.case-poster-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.case-pixeltool {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.case-pixel-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.case-pixel-swatch {
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.case-pixel-swatch.is-active { border-color: #ffffff; }
+
+.case-pixel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.case-pixel-actions button {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.8rem;
+  text-align: left;
+  background-color: #1c1c1c;
+  color: #e0e0e0;
+  border: 1px solid #333333;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
+.case-pixel-canvas-wrap {
+  background-color: #f7a8c9;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  max-width: 820px;
+}
+
+.case-pixel-canvas {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 2px;
+  touch-action: none;
+}
+
+.case-pixel-cell {
+  aspect-ratio: 1;
+  cursor: crosshair;
+}
+
+.case-motion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.case-motion-panel {
+  border-radius: 0.75rem;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem;
+}
+
+.case-motion-panel--white { background-color: #ffffff; color: #000000; }
+.case-motion-panel--pink { background-color: #f7a8c9; flex-direction: column; }
+
+.case-motion-word {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.case-motion-sq {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  animation: case-sq-cycle 2.4s steps(1, end) infinite;
+}
+
+@keyframes case-sq-cycle {
+  0% { background-color: #2ec4ff; }
+  25% { background-color: #ffd400; }
+  50% { background-color: #ff6bff; }
+  75% { background-color: #7bf23a; }
+  100% { background-color: #2ec4ff; }
+}
+
+.case-browser {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.case-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #f5f5f5;
+}
+
+.case-browser-bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #d6d6d6;
+  display: block;
+}
+
+.case-browser img { width: 100%; display: block; }
+
+.case-next-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 2rem;
+}
+
+.case-next-thumb {
+  width: 120px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  display: block;
+}
+
+.case-next-strip a { color: #f5f5f5; }
+
+@media (max-width: 767px) {
+  .case-swatches { height: 220px; }
+  .case-aa-row,
+  .case-pixeltool,
+  .case-motion,
+  .case-poster { grid-template-columns: 1fr; }
+  .case-poster-media { min-height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-motion-sq { animation: none; }
+}
+
+/* ==============================
+   CASE STUDY v3 — exact Figma design (819:2, 1440px canvas)
+   320px sidebar + bordered 1120px main column, 8px section padding,
+   38px serif chapter leads, 620px media tiles.
+   ============================== */
+.cs-page {
+  display: flex;
+  align-items: stretch;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Case study page: site navbar sits above the sidebar/main split */
+body:has(.cs-page) .cs-sidebar {
+  top: 64px;
+  height: calc(100vh - 64px);
+}
+
+.cs-sidebar {
+  width: 320px;
+  flex: none;
+  padding: 20px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.cs-navrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs-logo {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 24px;
+  line-height: 31.68px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.cs-allwork {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 21.12px;
+  color: #000000;
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+.cs-side-title {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 56px;
+  line-height: 56px;
+  font-style: normal;
+  margin: 0;
+}
+
+.cs-side-strapline {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 22px;
+  line-height: 27px;
+  color: #6b6b6b;
+  margin: 14px 0 0;
+  max-width: 272px;
+}
+
+.cs-side-strapline span:first-child { font-style: normal; }
+
+/* Sidebar service pills (smaller than the big .cs-pill rows) */
+.cs-side-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  max-width: 272px;
+}
+
+/* Compound selector so it beats the later big .cs-pill rule */
+.cs-pill.cs-side-pill {
+  height: 17px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 9px;
+}
+
+.cs-chapters {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-chapter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  min-height: 36px;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 23.76px;
+  color: #6b6b6b;
+  text-decoration: none;
+}
+
+.cs-chapter::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background-color: #e86d31;
+  visibility: hidden;
+}
+
+.cs-chapter.is-active { color: #000000; }
+.cs-chapter.is-active::before { visibility: visible; }
+
+/* Work-index style hover: colour shifts to black + the small square appears */
+.cs-chapter:hover,
+.cs-chapter:focus-visible {
+  color: #000000;
+}
+
+.cs-chapter:hover::before,
+.cs-chapter:focus-visible::before {
+  visibility: visible;
+}
+
+.cs-avail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 18.48px;
+}
+
+.cs-avail img { width: 11px; height: 11px; display: block; }
+
+.cs-main {
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid #000000;
+}
+
+.cs-hero { padding: 8px; }
+
+.cs-hero-art {
+  position: relative;
+  background-color: #2ec4ff;
+  aspect-ratio: 1103 / 620;
+  overflow: hidden;
+}
+
+.cs-hero-hills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cs-hero-wordmark {
+  position: absolute;
+  left: 5%;
+  top: 9%;
+  width: 50%;
+}
+
+.cs-hero-cat {
+  position: absolute;
+  left: 13%;
+  top: 44.8%;
+  width: 13%;
+}
+
+.cs-hero-penguin {
+  position: absolute;
+  left: 39%;
+  top: 53.7%;
+  width: 12%;
+}
+
+.cs-ufo {
+  position: absolute;
+  right: 4.5%;
+  top: 4%;
+  width: 36%;
+  aspect-ratio: 397 / 714;
+}
+
+.cs-ufo img { position: absolute; display: block; }
+
+.cs-section {
+  border-top: 1px solid #000000;
+  padding: 8px;
+  scroll-margin-top: 80px;
+}
+
+.cs-chapter-text {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 8px;
+  padding: 32px 16px 48px;
+}
+
+.cs-eyebrow {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 21.12px;
+  margin: 0;
+}
+
+.cs-leadbox {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 480px;
+}
+
+.cs-lead {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 400;
+  margin: 0 0 4px;
+}
+
+.cs-body {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #4a4a4a;
+  margin: 0;
+}
+
+.cs-media {
+  aspect-ratio: 1103 / 620;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.cs-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.cs-poster {
+  background-color: #ffd400;
+  aspect-ratio: 1103 / 620;
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-poster-text {
+  position: absolute;
+  left: 5%;
+  top: 8%;
+  width: 62%;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  line-height: 1.02;
+  margin: 0;
+}
+
+.cs-poster-text span { font-style: normal; }
+
+.cs-poster-img {
+  position: absolute;
+  right: 5.5%;
+  top: 27.5%;
+  width: 40%;
+  height: 76.5%;
+  object-fit: cover;
+}
+
+.cs-swatches {
+  display: flex;
+  height: min(620px, 44vw);
+  border: 1px solid #000000;
+}
+
+.cs-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  border-left: 1px solid #000000;
+  min-width: 0;
+}
+
+.cs-swatch:first-child { border-left: 0; }
+.cs-swatch .cs-swatch-name { font-family: "Times New Roman", Georgia, serif; font-size: clamp(1.4rem, 2.6vw, 2.375rem); line-height: 1.1; }
+.cs-swatch .cs-swatch-hex { font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif; font-size: 14px; }
+
+.cs-type-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cs-type-tile {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.cs-type-aa {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(7rem, 18vw, 22.5rem);
+  line-height: 1;
+  padding-bottom: 8%;
+}
+
+.cs-type-aa span:last-child { font-style: normal; }
+
+.cs-type-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 14px;
+  margin: 0;
+}
+
+.cs-wall-services {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-wall {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  flex: 1;
+}
+
+.cs-wall-cell {
+  position: relative;
+  border: 0.8px solid #000000;
+  min-height: 64px;
+}
+
+.cs-wall-cell img {
+  position: absolute;
+  inset: 16.67% 19.12%;
+  width: 61.76%;
+  height: 66.66%;
+}
+
+.cs-services {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 0;
+  overflow: hidden;
+  min-height: 240px;
+}
+
+.cs-services-row {
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.cs-pill {
+  height: 58px;
+  border: 1px solid #000000;
+  border-radius: 29px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.2rem, 2.2vw, 2.125rem);
+  line-height: 1;
+  color: #000000;
+  flex: none;
+}
+
+.cs-stickers {
+  margin-top: 8px;
+  border: 1px solid #000000;
+  background-color: #ffffff;
+  height: 355px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cs-stickers img { width: 96%; height: 92%; object-fit: cover; }
+
+.cs-tool {
+  border: 1px solid #000000;
+  display: flex;
+}
+
+.cs-tool-controls {
+  flex: 0 0 204px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cs-tool-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 8px;
+}
+
+.cs-tool-swatch {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #000000;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cs-tool-swatch.is-active { box-shadow: inset 0 0 0 3px #ffffff; }
+
+.cs-tool-presets {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 8px;
+  justify-content: start;
+}
+
+.cs-tool-btn {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.cs-tool-actions { display: flex; gap: 8px; }
+
+.cs-tool-canvas {
+  flex: 1;
+  background-color: #ff9be6;
+  min-height: 589px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.cs-pixel-canvas {
+  display: grid;
+  gap: 2px;
+  width: min(560px, 100%);
+  touch-action: none;
+}
+
+.cs-pixel-cell { aspect-ratio: 1; cursor: crosshair; }
+
+.cs-motion-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cs-motion-text {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  position: relative;
+  height: 684px;
+  overflow: hidden;
+}
+
+.cs-motion-text p {
+  position: relative;
+  z-index: 2;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(2.4rem, 4.8vw, 4.3125rem);
+  line-height: 1.12;
+  width: 85%;
+  margin: 0;
+  padding: 40px;
+}
+
+.cs-motion-block { position: absolute; height: 11%; }
+
+.cs-motion-btns {
+  background-color: #ff9be6;
+  border: 1px solid #000000;
+  height: 684px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.hero-button--large {
+  padding: 1rem 1.75rem;
+  font-size: 1.125rem;
+}
+
+/* Pixel CTA (.pixel-btn), rebuilt from scratch — markup is just a
+   label + arrow. Shape: a sharp stepped-corner rectangle face.
+   Hover: a lime bar (#7bf23a) grows left-to-right into the bottom
+   of the face, ending at its full width (following the stepped
+   bottom corners). At rest the bar's width is zero.
+   ::before = the face (stepped clip). ::after = the bottom bar. */
+.pixel-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5625rem 1rem;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #ffffff;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  --btn-face: #000000;
+  --btn-face-border: #000000;
+  --btn-accent: #7bf23a;
+  /* Stepped corners (two 4px steps per corner) */
+  --step-shape: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+  /* Clip the whole button (incl. the animated line) to the stepped shape so
+     the line never renders outside the button container. */
+  clip-path: var(--step-shape);
+  transition: color var(--transition--fast);
+}
+
+.pixel-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--btn-face);
+  border: 1px solid var(--btn-face-border);
+  clip-path: var(--step-shape);
+  transition: background-color var(--transition--fast);
+}
+
+/* Bottom bar: the EXACT bottom 8px slice of the face's stepped
+   silhouette — its clip is the intersection of the face shape with
+   that strip. So the bar's top edge is flush with both sides, its
+   ends step down precisely with the outline's own pixel steps, it
+   never pokes outside the shape, and no face colour can show
+   beside it at the corners. On the secondary it overlays the
+   bottom border strip, so no black strip shows under the lime.
+   Height/steps are px so the geometry stays aligned at every
+   screen size. At rest width 0 (anchored left); on hover it grows
+   left-to-right. z-index -1 keeps it behind the label. */
+/* Line drawn left→right inside the button on hover/focus, in hard pixel
+   steps. Thick bottom bar whose ends follow the button's stepped corners:
+   its clip is the bottom strip of the stepped silhouette, so the ends step
+   down flush with the corner notches. Drawn by growing width left→right. */
+.pixel-btn__line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 8px;
+  background: var(--btn-accent);
+  clip-path: polygon(
+    4px 0, calc(100% - 4px) 0,
+    calc(100% - 4px) 4px, calc(100% - 8px) 4px, calc(100% - 8px) 100%,
+    8px 100%, 8px 4px, 4px 4px
+  );
+  pointer-events: none;
+  z-index: -1;
+  /* Enter from the left, exit off to the right: origin flips per state. */
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s steps(12);
+}
+
+.pixel-btn:is(:hover, :focus-visible) .pixel-btn__line {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Secondary: the line sits inside the 3px black outline (outline stays
+   fully visible), ends following the inner stepped corners. */
+.pixel-btn--secondary .pixel-btn__line {
+  left: 3px;
+  bottom: 3px;
+  width: calc(100% - 6px);
+  clip-path: polygon(
+    1px 0, calc(100% - 1px) 0,
+    calc(100% - 1px) 1px, calc(100% - 5px) 1px, calc(100% - 5px) 100%,
+    5px 100%, 5px 1px, 1px 1px
+  );
+}
+
+.pixel-btn svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: transform 180ms ease-out;
+}
+
+/* Secondary: the primary's stepped shape with a bold black border.
+   A CSS border gets chopped into segments by the step clip (the
+   fill touches the clip boundary at each step), so the border is
+   painted instead: black stepped silhouette underneath, with the
+   white inner face painted as three rectangles whose union is the
+   same stepped polygon inset by 3px — a continuous 3px black
+   border following every step. On hover the lime bar overlays the
+   bottom border strip flush with the bottom edge (no black strip
+   under the lime); the face stays white. */
+.pixel-btn--secondary {
+  --btn-face: #ffffff;
+  --btn-accent: #ffd400;
+  color: #000000;
+}
+
+.pixel-btn--secondary::before {
+  border: 0;
+  background:
+    linear-gradient(var(--btn-face), var(--btn-face)) 3px 11px / calc(100% - 6px) calc(100% - 22px) no-repeat,
+    linear-gradient(var(--btn-face), var(--btn-face)) 11px 3px / calc(100% - 22px) calc(100% - 6px) no-repeat,
+    linear-gradient(var(--btn-face), var(--btn-face)) 7px 7px / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    linear-gradient(#000000, #000000);
+}
+
+/* Keep label colours on hover (the global a:hover link colour
+   would otherwise turn them indigo). */
+.pixel-btn:is(:hover, :focus-visible) {
+  color: #ffffff;
+}
+
+.pixel-btn--secondary:is(:hover, :focus-visible) {
+  color: #000000;
+}
+
+/* Pixel page transition: full-screen 12×8 colour grid (the site bank) that
+   covers the page on navigation and reveals the incoming page on load,
+   tiles animating in a random stagger (scripts/nav.js builds the tiles). */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  pointer-events: none;
+}
+
+.page-transition__tile {
+  position: relative;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.055s steps(1, end);
+}
+
+.page-transition__icon {
+  position: absolute;
+  inset: 18%;
+  width: 64%;
+  height: 64%;
+  display: block;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition__tile {
+    transition-duration: 0.001s;
+  }
+}
+
+.pixel-btn:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-btn,
+  .pixel-btn::before,
+  .pixel-btn::after,
+  .pixel-btn svg,
+  .pixel-btn__line { transition: none !important; animation: none !important; }
+}
+
+.cs-app-tile {
+  background-color: #ff8a00;
+  height: 620px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-browser {
+  position: absolute;
+  left: 9%;
+  top: 11%;
+  width: 82%;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+}
+
+.cs-browser-bar {
+  height: 30px;
+  border-bottom: 1px solid #000000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.cs-browser-bar i { width: 9px; height: 9px; display: block; }
+
+.cs-browser-img { aspect-ratio: 904 / 536; overflow: hidden; }
+.cs-browser-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.cs-poster-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cs-poster-tile { aspect-ratio: 547 / 684; overflow: hidden; background-color: #111; }
+.cs-poster-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.cs-next {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 48px 24px 56px;
+}
+
+.cs-next-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.cs-next-thumbwrap {
+  position: relative;
+  width: 190px;
+  height: 248px;
+  flex: none;
+}
+
+.cs-next-backing {
+  position: absolute;
+  left: -10px;
+  top: -14px;
+  width: 210px;
+  height: 275px;
+}
+
+.cs-next-thumb {
+  position: absolute;
+  inset: 0;
+  width: 190px;
+  height: 248px;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-next-label {
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 21.12px;
+  margin: 0 0 10px;
+}
+
+.cs-next-title {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 40px;
+  line-height: 42px;
+  margin: 0;
+}
+
+.cs-next-prompt {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 32px;
+  line-height: 38px;
+  width: 360px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.cs-next-prompt span { font-style: normal; }
+
+.cs-next-btns { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .cs-sidebar { width: 260px; }
+  .cs-chapter-text { grid-template-columns: 1fr 340px; }
+}
+
+@media (max-width: 767px) {
+  .cs-page { flex-direction: column; }
+  .cs-sidebar {
+    width: auto;
+    height: auto;
+    position: static;
+    gap: 24px;
+  }
+  .cs-main { border-left: 0; border-top: 1px solid #000000; }
+  .cs-chapter-text { grid-template-columns: 1fr; padding: 24px 4px 32px; }
+  .cs-swatches { height: 260px; }
+  .cs-type-row,
+  .cs-motion-row,
+  .cs-poster-row { grid-template-columns: 1fr; }
+  .cs-motion-text,
+  .cs-motion-btns { height: 420px; }
+  .cs-tool { flex-direction: column; }
+  .cs-app-tile { height: 340px; }
+  .cs-next { padding: 32px 4px 48px; }
+  .cs-next-left { gap: 20px; }
 }

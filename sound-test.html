@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound Test (temporary)</title>
+<style>
+  body { font-family: Georgia, serif; margin: 0; padding: 2rem; background: #111; color: #f5f5f5; }
+  h1 { font-size: 1.75rem; margin: 0 0 0.25rem; }
+  .note { color: #9e9e9e; margin: 0 0 1.5rem; }
+  .note code { background: #222; padding: 0.1rem 0.3rem; border-radius: 0.25rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 0.75rem; color: #ffd400; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+  button.snd {
+    font: inherit; text-align: left; padding: 1rem; cursor: pointer;
+    background: #1e1e1e; color: #f5f5f5; border: 1px solid #444; border-radius: 0.5rem;
+  }
+  button.snd:hover { border-color: #ffd400; }
+  button.snd b { display: block; margin-bottom: 0.25rem; }
+  button.snd span { color: #9e9e9e; font-size: 0.85rem; }
+  .bar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  #count { color: #2ec4ff; }
+  a { color: #2ec4ff; }
+</style>
+
+  <script>
+    window.MOMM_LOADER = {
+      game: true,
+      character: 'Penguin',
+      minSeconds: 5,
+      oncePerSession: true,
+      showBar: true
+    };
+  </script>
+  <script src="scripts/momm-loader.js"></script>
+</head>
+<body>
+  <h1>Game sound test</h1>
+  <p class="note">Temporary dummy page — delete <code>sound-test.html</code> when done testing. Hover a beep card, or click any card, to hear its sound. <a href="index.html">← Back to site</a></p>
+
+  <div class="bar">
+    <label>Volume <input id="vol" type="range" min="0" max="100" value="50"></label>
+    <span>Played: <span id="count">0</span></span>
+  </div>
+
+  <h2>Sine — single beep for hover</h2>
+  <div class="grid" id="sine-hover"></div>
+
+  <h2>Sine — rhythmic beats for click</h2>
+  <div class="grid" id="sine-click"></div>
+
+  <h2>Coin sounds</h2>
+  <div class="grid" id="coins"></div>
+
+  <h2>Elevator dings</h2>
+  <div class="grid" id="elevator"></div>
+
+<script>
+(function () {
+  'use strict';
+  var ctx = null, master = null, played = 0;
+  var countEl = document.getElementById('count');
+  var volEl = document.getElementById('vol');
+
+  function ac() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = volEl.value / 100 * 0.4;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    master.gain.value = volEl.value / 100 * 0.4;
+    return ctx;
+  }
+
+  var active = new Set();
+  window.__activeSines = function () { return active.size; };
+  function stopAll() {
+    active.forEach(function (osc) {
+      try { osc.stop(); } catch (e) { /* already ended */ }
+      try { osc.disconnect(); } catch (e) { /* already disconnected */ }
+    });
+    active.clear();
+  }
+
+  function tone(o) {
+    var a = ac(), t = a.currentTime + (o.delay || 0);
+    var osc = a.createOscillator(), g = a.createGain();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(o.from, t);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(Math.max(o.to, 1), t + o.dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(o.vol || 0.6, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+    osc.connect(g); g.connect(master);
+    osc.start(t); osc.stop(t + o.dur + 0.03);
+    active.add(osc);
+    osc.onended = function () { active.delete(osc); };
+  }
+
+  // beep(freq, delayMs, durMs, vol) — all times in milliseconds.
+  function beep(freq, delayMs, durMs, vol) {
+    tone({
+      type: 'sine',
+      from: freq,
+      dur: (durMs == null ? 80 : durMs) / 1000,
+      delay: (delayMs || 0) / 1000,
+      vol: vol || 0.6
+    });
+  }
+  function beatSeq(notes) {
+    // notes: [freq, delayMs, durMs?]
+    return function () {
+      notes.forEach(function (n) {
+        beep(n[0], n[1], n[2] || 70, 0.6);
+      });
+    };
+  }
+
+  var SINE_HOVER = [
+    ['Bubble 500→950', 'rising pop beep', function () { tone({ type: 'sine', from: 500, to: 950, dur: 90 / 1000, vol: 0.65 }); }],
+    ['Slide beep 600→900', 'short upward slide', function () { tone({ type: 'sine', from: 600, to: 900, dur: 120 / 1000, vol: 0.6 }); }],
+    ['Bubble up', 'fast rising chirp', function () { tone({ type: 'sine', from: 800, to: 1400, dur: 70 / 1000, vol: 0.6 }); }],
+    ['Bubble down', 'falling pop', function () { tone({ type: 'sine', from: 950, to: 500, dur: 90 / 1000, vol: 0.6 }); }],
+    ['Slide down', 'short downward slide', function () { tone({ type: 'sine', from: 900, to: 600, dur: 120 / 1000, vol: 0.6 }); }],
+    ['Pop', 'tiny high pop', function () { tone({ type: 'sine', from: 900, to: 1400, dur: 60 / 1000, vol: 0.65 }); }],
+    ['Drop', 'falling drop beep', function () { tone({ type: 'sine', from: 1200, to: 700, dur: 100 / 1000, vol: 0.55 }); }],
+    ['Chirp up', 'quick high chirp', function () { tone({ type: 'sine', from: 1000, to: 1600, dur: 60 / 1000, vol: 0.5 }); }],
+    ['Soft slide', 'low gentle rise', function () { tone({ type: 'sine', from: 400, to: 700, dur: 140 / 1000, vol: 0.5 }); }],
+    ['Ping glide', 'longer smooth glide up', function () { tone({ type: 'sine', from: 700, to: 1050, dur: 160 / 1000, vol: 0.55 }); }],
+    ['Reverse slide', 'falls from high to mid', function () { tone({ type: 'sine', from: 800, to: 450, dur: 100 / 1000, vol: 0.6 }); }]
+  ];
+
+  var SINE_CLICK = [
+    ['Double beat', 'beep-beep', beatSeq([[700, 0], [700, 90]])],
+    ['Triple beat', 'beep-beep-beep', beatSeq([[700, 0], [700, 90], [700, 180]])],
+    ['March ×4', 'four even beats', beatSeq([[600, 0], [600, 85], [600, 170], [600, 255]])],
+    ['Syncopated', 'beep · beep-beep', beatSeq([[750, 0], [750, 140], [750, 210]])],
+    ['Bounce', 'beats get closer, pitch rises', beatSeq([[600, 0], [700, 120], [800, 210], [900, 270], [1000, 310]])],
+    ['Accelerando ratchet', '6 ticks, faster & higher', beatSeq([[900, 0], [1000, 80], [1100, 145], [1200, 200], [1300, 240], [1400, 265]])],
+    ['Accent pattern', 'low-high alternating ×4', beatSeq([[500, 0], [900, 80], [500, 160], [900, 240]])],
+    ['Drum drop', 'each beat pitches down', beatSeq([[1000, 0], [850, 80], [700, 160], [550, 240]])],
+    ['Morse S-O-S-ish', 'short short short, long', beatSeq([[800, 0, 50], [800, 100, 50], [800, 200, 50], [800, 330, 120]])],
+    ['Power-up', 'ascending arpeggio', function () {
+      [523, 659, 784, 1047, 1319, 1568].forEach(function (freq, i) {
+        tone({ type: 'square', from: freq, dur: 0.09, delay: i * 0.06, vol: 0.55 });
+      });
+    }]
+  ];
+
+  function render(id, list, playOnHover) {
+    var host = document.getElementById(id);
+    list.forEach(function (entry) {
+      var name = entry[0], desc = entry[1], play = entry[2];
+      var btn = document.createElement('button');
+      btn.className = 'snd';
+      btn.innerHTML = '<b></b><span></span>';
+      btn.querySelector('b').textContent = name;
+      btn.querySelector('span').textContent = desc;
+      var lastPlay = 0;
+      function fire() {
+        var now = performance.now();
+        if (now - lastPlay < 120) return;
+        lastPlay = now;
+        stopAll(); // a new sound replaces any still playing — nothing stacks up
+        play();
+        played += 1;
+        countEl.textContent = played;
+      }
+      if (playOnHover) btn.addEventListener('mouseenter', fire);
+      btn.addEventListener('click', fire);
+      host.appendChild(btn);
+    });
+  }
+
+  // Elevator dings: bell synthesis — fundamental plus faint inharmonic
+  // partials (2.74x, 5.43x) for that metallic elevator ring.
+  function bell(freq, delay, vol, dur) {
+    delay = delay || 0; vol = vol || 0.45; dur = dur || 0.45;
+    beep(freq, delay * 1000, dur * 1000, vol);
+    beep(freq * 2.74, delay * 1000, dur * 600, vol * 0.35);
+    beep(freq * 5.43, delay * 1000, dur * 300, vol * 0.12);
+  }
+
+  var ELEVATOR = [
+    ['Arrival ding', 'single high E ding', function () { bell(1318.5, 0, 0.45, 0.45); }],
+    ['Floor ding', 'single lower C ding', function () { bell(1046.5, 0, 0.45, 0.45); }],
+    ['Ding-dong', 'two-tone descending', function () {
+      bell(1318.5, 0, 0.45, 0.4);
+      bell(1046.5, 0.25, 0.45, 0.45);
+    }],
+    ['Double ding', 'ding, ding', function () {
+      bell(1318.5, 0, 0.45, 0.35);
+      bell(1318.5, 0.22, 0.45, 0.4);
+    }],
+    ['Triple ding', 'three arrivals in a row', function () {
+      bell(1318.5, 0, 0.45, 0.35);
+      bell(1318.5, 0.2, 0.45, 0.35);
+      bell(1318.5, 0.4, 0.45, 0.4);
+    }],
+    ['Soft lobby ding', 'pure sine, gentle ring', function () { beep(1568, 0, 550, 0.3); }],
+    ['Basement ding', 'low E ding, deeper', function () { bell(659.3, 0, 0.5, 0.5); }],
+    ['Metallic ding', 'brighter partials', function () {
+      beep(1318.5, 0, 400, 0.4);
+      beep(1318.5 * 2.74, 0, 250, 0.25);
+      beep(1318.5 * 5.43, 0, 150, 0.15);
+      beep(1318.5 * 8.21, 0, 80, 0.08);
+    }]
+  ];
+
+  // Coin sounds: classic two-note ding in different flavours.
+  function coin(type, delay) {
+    tone({ type: type, from: 988, dur: 0.07, delay: delay || 0, vol: 0.55 });
+    tone({ type: type, from: 1319, dur: 0.28, delay: (delay || 0) + 0.07, vol: 0.55 });
+  }
+  var COINS = [
+    ['Classic coin', 'square two-note ding', function () { coin('square', 0); }],
+    ['Sine coin', 'soft sine two-note ding', function () { coin('sine', 0); }],
+    ['Triangle coin', 'gentle triangle ding', function () { coin('triangle', 0); }],
+    ['Double coin', 'two coins in a row', function () { coin('square', 0); coin('square', 0.32); }],
+    ['Coin cascade', '5 rising sine coins', function () {
+      [659, 784, 988, 1175, 1318].forEach(function (f, i) {
+        tone({ type: 'sine', from: f, dur: 0.15, delay: i * 0.05, vol: 0.5 });
+      });
+    }],
+    ['Big treasure', 'rising arp + long top note', function () {
+      [659, 784, 988, 1319, 1568].forEach(function (f, i) {
+        tone({ type: 'square', from: f, dur: 0.1, delay: i * 0.07, vol: 0.55 });
+      });
+      tone({ type: 'square', from: 2093, dur: 0.35, delay: 0.38, vol: 0.55 });
+    }],
+    ['Coin pip', 'single high sine pip', function () { beep(1568, 0, 80, 0.4); }],
+    ['Triple coin', 'three classic coins', function () {
+      coin('square', 0); coin('square', 0.32); coin('square', 0.64);
+    }]
+  ];
+
+  render('sine-hover', SINE_HOVER, true);
+  render('sine-click', SINE_CLICK);
+  render('coins', COINS);
+  render('elevator', ELEVATOR);
+
+  // Uploaded elevator bell MP3 — plays on hover (and click) of its card.
+  var fileAudio = null;
+  var bellBtn = document.createElement('button');
+  bellBtn.className = 'snd';
+  bellBtn.innerHTML = '<b>Elevator bell (MP3)</b><span>deep industrial clang · plays on hover</span>';
+  var bellLastPlay = 0;
+  function fireBell() {
+    var now = performance.now();
+    if (now - bellLastPlay < 300) return;
+    bellLastPlay = now;
+    stopAll();
+    if (fileAudio) { fileAudio.pause(); fileAudio.currentTime = 0; }
+    fileAudio = new Audio('assets/sounds/elevator-bell.mp3');
+    fileAudio.volume = volEl.value / 100;
+    fileAudio.play().catch(function () { /* replaced by a newer sound */ });
+    played += 1;
+    countEl.textContent = played;
+  }
+  bellBtn.addEventListener('mouseenter', fireBell);
+  bellBtn.addEventListener('click', fireBell);
+  document.getElementById('elevator').prepend(bellBtn);
+})();
+</script>
+</body>
+</html>

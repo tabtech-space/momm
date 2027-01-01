@@ -9,7 +9,11 @@ const mime = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.gif': 'image/gif',
-  '.svg': 'image/svg+xml'
+  '.mp4': 'video/mp4',
+  '.mp3': 'audio/mpeg',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff'
 };
 
 const server = http.createServer((req, res) => {

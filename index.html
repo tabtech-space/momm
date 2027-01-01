@@ -5,8 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Momm — Home</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="styles/momm.css?v=11">
+  <link rel="stylesheet" href="styles/momm.css?v=51?v=11">
   <link rel="stylesheet" href="styles/style-guide.css?v=3">
+  <script>
+    window.MOMM_LOADER = {
+      game: true,
+      character: 'Penguin',
+      minSeconds: 5,
+      oncePerSession: false,
+      showBar: true
+    };
+  </script>
+  <script src="scripts/momm-loader.js"></script>
 </head>
 <body>
   <div class="page-wrapper">
@@ -79,8 +89,7 @@
 
     <main class="main-wrapper">
       <section class="section-hero">
-        <div class="hero-lottie" id="hero-lottie" data-src="assets/lottie/cat-and-ufo.json" aria-hidden="true"></div>
-        <svg class="hero-ground" viewBox="0 0 1440 875" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect y="854.629" width="1440" height="1.2225" fill="#3c3c3c"></rect></svg>
+        <div class="hero-lottie" id="hero-lottie" data-src="assets/lottie/cat-and-ufo.json" aria-hidden="true"><span class="hero-ground" aria-hidden="true"></span></div>
         <div class="padding-global">
           <div class="container-large">
             <div class="hero-component">
@@ -88,21 +97,17 @@
                 <span class="text-size-regular">graphic designer<br />basel</span>
               </div>
               <div class="hero-right">
-                <h1 class="heading-style-h1">Posters and identities for<br />clubs, labels and the<br />people who dance there.</h1>
-                <p class="text-size-large hero-para">A Studio that combines full-stack brand to business leadership with AI operations to<br />handle your creative load and drive high-impact growth.</p>
-                <div class="hero-button-group">
-                  <a href="#contact" class="hero-button is-primary">
-                    <span>Contact us</span>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 4L4 12M12 10.6667V4H5.33333" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-                    </svg>
-                  </a>
-                  <a href="#work" class="hero-button is-secondary">
-                    <span>Work</span>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 4L4 12M12 10.6667V4H5.33333" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
-                    </svg>
-                  </a>
+                <div class="hero-right-inner">
+                  <h1 class="heading-style-h1">We turn creativity into <br />currency <em>for your business</em></h1>
+                  <p class="text-size-large hero-para">A Studio that combines full-stack brand to business leadership with AI operations to<br />handle your creative load and drive high-impact growth.</p>
+                  <div class="hero-button-group">
+                    <a href="#contact" class="pixel-btn"><span class="pixel-btn__line" aria-hidden="true"></span>
+                      Contact us
+                    </a>
+                    <a href="#work" class="pixel-btn pixel-btn--secondary"><span class="pixel-btn__line" aria-hidden="true"></span>
+                      Work
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -114,7 +119,7 @@
         <div class="padding-global padding-section-medium">
           <div class="container-large">
             <div class="brand-component">
-              <h2 class="heading-style-h5">See how we partner with brands to turn playground ideas into A business that grows.</h2>
+              <h2 class="heading-style-h2" style="max-width: 48ch; line-height: 1.05; scroll-margin-top: 100px;">See how we partner with brands to turn<br>playground ideas into A business that grows.</h2>
               <div class="brand-grid">
               <div class="brand-card" data-brand="swiss" data-bg-color="#FFD700">
                 <div class="brand-card_body">
@@ -157,6 +162,21 @@
                   <div class="brand-content">
                     <span class="text-size-regular">03</span>
                     <h3 class="brand-card_title">Fat cat</h3>
+                    <p class="text-size-regular">lockout, berlin</p>
+                  </div>
+                </div>
+              </div>
+              <div class="brand-card" data-brand="swiss-2" data-bg-color="#FF8A00">
+                <div class="brand-card_body">
+                  <svg class="brand-card_bg" viewBox="0 0 440 720" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="brand-card_bg-shape" d="" fill="#FF8A00"/>
+                  </svg>
+                  <div class="brand-card_visual">
+                    <img src="assets/images/swiss.png" alt="Swiss Beauty" class="brand-image">
+                  </div>
+                  <div class="brand-content">
+                    <span class="text-size-regular">04</span>
+                    <h3 class="brand-card_title">Swiss Beauty</h3>
                     <p class="text-size-regular">lockout, berlin</p>
                   </div>
                 </div>
@@ -230,43 +250,91 @@
               </div>
 
               <div class="work-details">
-              <div class="history-detail-row" data-preview-image="assets/images/bubble-me.gif" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
-                <h3 class="work-detail_title heading-style-h4">Bubble me</h3>
+              <div class="history-detail-row" data-preview-media="assets/videos/bubble-me.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU" data-case-study="case-study.html">
+                <h3 class="work-detail_title heading-style-h4">Ame bakery</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
-                  <span class="work-detail_year text-size-regular">2016</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
                 </div>
               </div>
 
-              <div class="history-detail-row" data-preview-image="assets/images/deep-impact.gif" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
-                <h3 class="work-detail_title heading-style-h4">Deep Impact</h3>
+              <div class="history-detail-row" data-preview-media="assets/videos/deep-impact.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">SOM Projects</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
-                  <span class="work-detail_year text-size-regular">2016</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
                 </div>
               </div>
 
-              <div class="history-detail-row" data-preview-image="assets/images/genx-pv.gif" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
-                <h3 class="work-detail_title heading-style-h4">GenX PV</h3>
+              <div class="history-detail-row" data-preview-media="assets/videos/genx-pv.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Certitude</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
-                  <span class="work-detail_year text-size-regular">2016</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
                 </div>
               </div>
 
-              <div class="history-detail-row" data-preview-image="assets/images/sddgpi.gif" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
-                <h3 class="work-detail_title heading-style-h4">SDDGPI</h3>
+              <div class="history-detail-row" data-preview-media="assets/videos/sddgpi.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">The Formist Group</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
-                  <span class="work-detail_year text-size-regular">2016</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
                 </div>
               </div>
 
-              <div class="history-detail-row" data-preview-image="assets/images/towards.gif" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
-                <h3 class="work-detail_title heading-style-h4">towards</h3>
+              <div class="history-detail-row" data-preview-media="assets/videos/towards.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Mix labs</h3>
                 <div class="work-detail_meta">
                   <span class="work-detail_client text-size-regular">the antigrav collective</span>
-                  <span class="work-detail_year text-size-regular">2016</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row" data-preview-media="assets/videos/towards.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Ace blend Ad</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row" data-preview-media="assets/videos/towards.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Ace blend Ad</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row" data-preview-media="assets/videos/towards.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Antigrav</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row" data-preview-media="assets/videos/towards.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Antigrav</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row" data-preview-media="assets/videos/towards.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Catitude</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
+                </div>
+              </div>
+
+              <div class="history-detail-row" data-preview-media="assets/videos/towards.mp4" data-video="https://www.youtube.com/embed/UANxBhfxWxU">
+                <h3 class="work-detail_title heading-style-h4">Ame bakery</h3>
+                <div class="work-detail_meta">
+                  <span class="work-detail_client text-size-regular">the antigrav collective</span>
+                  <span class="work-detail_year text-size-regular">2026</span>
                 </div>
               </div>
             </div>
@@ -439,18 +507,21 @@
                   <span class="testimonial-label">TESTIMONIAL</span>
                   <h2 class="heading-style heading-style-h2">Kids we shared the playground with...</h2>
                 </div>
-                <div class="testimonial-top_shape">
-                  <img src="assets/images/testimonial-shape.png" alt="">
+                <div class="testimonial-top_shape" data-testimonial-faces>
+                  <img src="assets/images/testimonial-face-1.png" alt="" class="testimonial-face is-active" data-face-index="0">
+                  <img src="assets/images/testimonial-face-2.png" alt="" class="testimonial-face" data-face-index="1">
+                  <img src="assets/images/testimonial-face-3.png" alt="" class="testimonial-face" data-face-index="2">
+                  <img src="assets/images/testimonial-face-4.png" alt="" class="testimonial-face" data-face-index="3">
                 </div>
                 <div class="testimonial-top_arrows">
                   <button class="testimonial-arrow is-prev" type="button" aria-label="Previous testimonial">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M7.33366 12.6663L2.66699 7.99967L7.33366 3.33301M2.66699 7.99967H13.3337" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                      <path d="M7.33366 12.6663L2.66699 7.99967L7.33366 3.33301M2.66699 7.99967H13.3337" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                     </svg>
                   </button>
                   <button class="testimonial-arrow is-next" type="button" aria-label="Next testimonial">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M8.66634 12.6663L13.333 7.99967L8.66634 3.33301M13.333 7.99967H2.66634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                      <path d="M8.66634 12.6663L13.333 7.99967L8.66634 3.33301M13.333 7.99967H2.66634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                     </svg>
                   </button>
                 </div>
@@ -465,8 +536,6 @@
                         <div class="testimonial-card-content-top">
                           <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
                           <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
-                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
-                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
                         </div>
                         <div class="testimonial-card-content-bottom">
                           <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
@@ -483,8 +552,6 @@
                         <div class="testimonial-card-content-top">
                           <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
                           <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
-                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
-                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
                         </div>
                         <div class="testimonial-card-content-bottom">
                           <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
@@ -501,8 +568,6 @@
                         <div class="testimonial-card-content-top">
                           <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
                           <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
-                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
-                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
                         </div>
                         <div class="testimonial-card-content-bottom">
                           <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
@@ -519,8 +584,6 @@
                         <div class="testimonial-card-content-top">
                           <img src="assets/images/slack.png" alt="" class="testimonial-card_icon">
                           <p class="testimonial-quote">MOMM brings together creative minds, bold ideas, and brands that stand out. We create identities and digital experiences.</p>
-                          <button type="button" class="testimonial-read-toggle" data-more="Read more" data-less="- Read less">Read more</button>
-                          <p class="testimonial-quote-more">Working with MOMM transformed our brand presence. Their attention to detail and strategic creativity delivered results beyond expectations.</p>
                         </div>
                         <div class="testimonial-card-content-bottom">
                           <img src="assets/images/Shubham.jpg" alt="Shubham" class="testimonial-avatar">
@@ -536,12 +599,12 @@
                 <div class="testimonial-top_arrows testimonial-top_arrows--mobile">
                   <button class="testimonial-arrow is-prev" type="button" aria-label="Previous testimonial">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M7.33366 12.6663L2.66699 7.99967L7.33366 3.33301M2.66699 7.99967H13.3337" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                      <path d="M7.33366 12.6663L2.66699 7.99967L7.33366 3.33301M2.66699 7.99967H13.3337" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                     </svg>
                   </button>
                   <button class="testimonial-arrow is-next" type="button" aria-label="Next testimonial">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M8.66634 12.6663L13.333 7.99967L8.66634 3.33301M13.333 7.99967H2.66634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                      <path d="M8.66634 12.6663L13.333 7.99967L8.66634 3.33301M13.333 7.99967H2.66634" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                     </svg>
                   </button>
                 </div>
@@ -817,7 +880,40 @@
     document.addEventListener('DOMContentLoaded', function () {
       // Testimonial card pixel hover layer. Runs before the Swiper clones below
       // are built, so cloned slides inherit the same pixel pattern.
-      (function () {
+      const testimonialColorBank = ['#7BF23A', '#FFD400', '#FF8A00', '#2EC4FF', '#FF6BFF'];
+      let lastTestimonialColor = null;
+      function isLightColor(hex) {
+        const r = parseInt(hex.slice(1,3), 16) / 255;
+        const g = parseInt(hex.slice(3,5), 16) / 255;
+        const b = parseInt(hex.slice(5,7), 16) / 255;
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        return lum > 0.6;
+      }
+      function updatePixelColors(card) {
+        const bg = card.style.getPropertyValue('--testimonial-hover-bg') || '#FFFFFF';
+        const light = isLightColor(bg);
+        card.querySelectorAll('.testimonial-pixel').forEach(function (pix) {
+          pix.style.background = light ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.17)';
+        });
+      }
+      function pickCardColor(card) {
+        const current = card.style.getPropertyValue('--testimonial-hover-bg');
+        let next = current;
+        while (next === current || next === lastTestimonialColor) {
+          next = testimonialColorBank[Math.floor(Math.random() * testimonialColorBank.length)];
+        }
+        lastTestimonialColor = next;
+        card.style.setProperty('--testimonial-hover-bg', next);
+        updatePixelColors(card);
+      }
+      document.addEventListener('mouseover', function (event) {
+        const card = event.target && event.target.closest ? event.target.closest('.testimonial-card') : null;
+        if (!card) return;
+        if (event.relatedTarget && card.contains(event.relatedTarget)) return;
+        pickCardColor(card);
+      });
+
+      function buildTestimonialPixels() {
         function mulberry32(seed) {
           return function () {
             seed |= 0;
@@ -829,48 +925,63 @@
         }
 
         document.querySelectorAll('.testimonial-card').forEach(function (card, cardIndex) {
+          pickCardColor(card);
           const rand = mulberry32(20261223 + cardIndex * 7919);
           const layer = document.createElement('span');
           layer.className = 'testimonial-pixels';
           layer.setAttribute('aria-hidden', 'true');
 
-          // Non-overlapping squares (like the reference), some clipped at the edges.
-          const cardW = card.clientWidth || 400;
-          const cardH = card.clientHeight || 460;
+          // Scattered 76px squares — all same size, never overlapping,
+          // spread across the whole card with a couple of intentional
+          // corner-touches to form small random clusters.
+          const cell = 76;
+          const cols = Math.max(3, Math.ceil((card.clientWidth || 400) / cell));
+          const rows = Math.max(3, Math.ceil((card.clientHeight || 460) / cell));
+          const occupied = new Array(rows * cols).fill(false);
           const placed = [];
-          for (let i = 0; i < 12; i++) {
-            const size = 56 + rand() * 64;
-            const sizeX = (size / cardW) * 100;
-            const sizeY = (size / cardH) * 100;
-            let left = 0;
-            let top = 0;
-            for (let attempt = 0; attempt < 24; attempt++) {
-              left = -4 + rand() * 100;
-              top = -6 + rand() * 100;
-              const overlaps = placed.some(function (p) {
-                return (
-                  left < p.left + p.w + 2 && left + sizeX + 2 > p.left &&
-                  top < p.top + p.h + 2 && top + sizeY + 2 > p.top
-                );
-              });
-              if (!overlaps) break;
+          const colorBank = ['#2EC4FF', '#FFD400', '#FF6BFF', '#FF8A00', '#7BF23A'];
+          // 14 pixels for a denser, more spread look
+          for (let n = 0; n < 14; n++) {
+            let best = null;
+            for (let tries = 0; tries < 60; tries++) {
+              const col = Math.floor(rand() * cols);
+              const row = Math.floor(rand() * rows);
+              if (occupied[row * cols + col]) continue;
+              best = { col: col, row: row };
+              break;
             }
-            placed.push({ left: left, top: top, w: sizeX, h: sizeY });
+            if (!best) break;
+            occupied[best.row * cols + best.col] = true;
+            placed.push(best);
+          }
+          // force 2-3 corner touches to create small random shapes
+          for (let k = 0; k < 3; k++) {
+            const from = placed[Math.floor(rand() * placed.length)];
+            const dirs = [[1,1],[1,-1],[-1,1],[-1,-1]];
+            const d = dirs[Math.floor(rand() * dirs.length)];
+            const nc = from.col + d[0];
+            const nr = from.row + d[1];
+            if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+            if (occupied[nr * cols + nc]) continue;
+            occupied[nr * cols + nc] = true;
+            placed.push({ col: nc, row: nr });
+          }
 
+          placed.forEach(function (pt) {
             const pixel = document.createElement('span');
             pixel.className = 'testimonial-pixel';
-            pixel.style.width = size.toFixed(0) + 'px';
-            pixel.style.height = size.toFixed(0) + 'px';
-            pixel.style.left = left.toFixed(1) + '%';
-            pixel.style.top = top.toFixed(1) + '%';
-            pixel.style.background = 'rgba(255,255,255,' + (0.14 + rand() * 0.05).toFixed(2) + ')';
-            pixel.style.setProperty('--pixel-delay', (rand() * 0.22).toFixed(2) + 's');
+            pixel.style.left = (pt.col * cell / card.clientWidth * 100).toFixed(2) + '%';
+            pixel.style.top = (pt.row * cell / card.clientHeight * 100).toFixed(2) + '%';
+            pixel.style.width = cell + 'px';
+            pixel.style.height = cell + 'px';
+            pixel.style.setProperty('--pixel-delay', (rand() * 0.65).toFixed(2) + 's');
             layer.appendChild(pixel);
-          }
+          });
+          updatePixelColors(card);
 
           card.prepend(layer);
         });
-      })();
+      }
 
       // Testimonial slider with working prev/next buttons and extra DOM clones for wide screens
       (function () {
@@ -914,7 +1025,8 @@
             loopAddBlankSlides: false,
             roundLengths: true,
             speed: 500,
-            grabCursor: true,
+            grabCursor: false,
+            simulateTouch: false,
             touchStartPreventDefault: false,
             touchMoveStopPropagation: false,
             navigation: {
@@ -926,27 +1038,42 @@
                 slidesPerView: 3,
                 spaceBetween: 24
               }
+            },
+            on: {
+              init: updateTestimonialFace,
+              slideChange: updateTestimonialFace
             }
           });
         }
 
+        function updateTestimonialFace() {
+          const faces = document.querySelectorAll('[data-testimonial-faces] .testimonial-face');
+          if (!faces.length || !swiperInstance) return;
+          const index = swiperInstance.realIndex % faces.length;
+          faces.forEach(function (face, i) {
+            face.classList.toggle('is-active', i === index);
+          });
+        }
+
         initSwiper();
+        // Build pixels after Swiper has set final card widths — ensures
+        // the 76px grid aligns with the visible card, not the pre-Swiper full width.
+        requestAnimationFrame(function () { buildTestimonialPixels(); });
 
         let resizeTimeout;
         window.addEventListener('resize', function () {
           clearTimeout(resizeTimeout);
-          resizeTimeout = setTimeout(initSwiper, 250);
+          resizeTimeout = setTimeout(function () {
+            initSwiper();
+            requestAnimationFrame(function () {
+              document.querySelectorAll('.testimonial-pixels').forEach(function (el) { el.remove(); });
+              buildTestimonialPixels();
+            });
+          }, 250);
         });
       })();
 
-      document.querySelectorAll('.testimonial-read-toggle').forEach(function (toggle) {
-        toggle.addEventListener('click', function () {
-          const card = toggle.closest('.testimonial-card');
-          const more = card.querySelector('.testimonial-quote-more');
-          const isOpen = more.classList.toggle('is-open');
-          toggle.textContent = isOpen ? toggle.dataset.less : toggle.dataset.more;
-        });
-      });
+
 
       // Home about text scroll reveal (line-by-line color change)
       (function () {
@@ -1019,13 +1146,15 @@
           return min + Math.random() * (max - min);
         }
 
-        function generateWarpedRectPath(width, height, variance) {
-          // Base rectangle corners
+        function generateWarpedRectPath(width, height, variance, margin) {
+          // Base rectangle expanded outward by `margin`, so random warp can
+          // never pull an edge inside the card and expose the content.
+          const m = margin || 0;
           const corners = [
-            { x: 0, y: 0 },           // top-left
-            { x: width, y: 0 },       // top-right
-            { x: width, y: height },  // bottom-right
-            { x: 0, y: height }        // bottom-left
+            { x: -m, y: -m },                 // top-left
+            { x: width + m, y: -m },          // top-right
+            { x: width + m, y: height + m },  // bottom-right
+            { x: -m, y: height + m }          // bottom-left
           ];
 
           // Add random offsets to each corner
@@ -1050,7 +1179,9 @@
           const path = svg.querySelector('.brand-card_bg-shape');
           const color = card.getAttribute('data-bg-color') || '#FFD700';
           const variance = 8;
-          const d = generateWarpedRectPath(440, 720, variance);
+          const margin = 16;
+          // Shape extends past the viewBox; .brand-card_bg has overflow:visible
+          const d = generateWarpedRectPath(440, 720, variance, margin);
           path.setAttribute('d', d);
           path.setAttribute('fill', color);
         }
@@ -1069,6 +1200,8 @@
       })();
     });
   </script>
+  <script src="scripts/page-transition.js"></script>
+  <div class="page-transition" aria-hidden="true"></div>
 </body>
 </html>
 

@@ -42,3 +42,9 @@ server.log
 # verify-inline-video.mjs
 .vercel
 .env*
+
+# Temporary comparison / QA reports
+_compare-report/
+*.pyc
+button-check.py
+button-test.mjs
