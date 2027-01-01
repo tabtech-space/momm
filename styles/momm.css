@@ -3284,15 +3284,22 @@ h6 {
   margin-bottom: 0;
 }
 
-/* Scroll-driven line-by-line opacity reveal.
-   --progress is set by JS (0 = dim/unrevealed, 1 = fully visible black).
-   Opacity changes with scroll so the text is always black, just becomes
-   more/less visible. Scrolling back up reverses the value. */
+/* Scroll-driven line-by-line colour-bar reveal.
+   --progress is set by JS per paragraph (0 = muted, 1 = fully revealed black).
+   A hard-stop gradient acts like a moving bar: black on the left, dark grey
+   on the right. The stop position follows scroll, so scrolling back up
+   reverses the bar and fades the text back to grey. The grey is kept dark so
+   the copy stays readable even before it is fully revealed. */
 .home-about-text p {
-  opacity: calc(0.55 + 0.45 * var(--progress, 0));
-  transform: translateY(calc((1 - var(--progress, 0)) * 0.2em));
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  will-change: opacity, transform;
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    #111111 calc(var(--progress, 0) * 100%),
+    #4a4a4a calc(var(--progress, 0) * 100%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Pre-JS gate for the colour-block reveal (colorBlockReveal in index.html):
