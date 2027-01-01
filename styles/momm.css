@@ -3270,7 +3270,7 @@ h6 {
   line-height: 118%;
   letter-spacing: 0;
   leading-trim: none;
-  color: #787878;
+  color: #111111;
 }
 
 .home-about-text p {
@@ -3282,6 +3282,17 @@ h6 {
 
 .home-about-text p:last-child {
   margin-bottom: 0;
+}
+
+/* Scroll-driven line-by-line opacity reveal.
+   --progress is set by JS (0 = dim/unrevealed, 1 = fully visible black).
+   Opacity changes with scroll so the text is always black, just becomes
+   more/less visible. Scrolling back up reverses the value. */
+.home-about-text p {
+  opacity: calc(0.55 + 0.45 * var(--progress, 0));
+  transform: translateY(calc((1 - var(--progress, 0)) * 0.2em));
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  will-change: opacity, transform;
 }
 
 /* Pre-JS gate for the colour-block reveal (colorBlockReveal in index.html):

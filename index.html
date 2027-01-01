@@ -1111,6 +1111,7 @@
               const stagger = index * 0.12;
               setProgress(line, baseProgress - stagger);
             });
+            // Also update when block is visible but no scroll frame fires (e.g. resize)
             ticking = false;
           });
         }
