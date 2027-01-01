@@ -1258,10 +1258,12 @@
             requestAnimationFrame(function () {
               const rect = section.getBoundingClientRect();
               const vh = window.innerHeight;
-              // Reveal completes when 60% of the whole section is in the viewport
-              const visible = Math.max(0, Math.min(rect.height, vh - rect.top));
-              const visibleFraction = visible / rect.height;
-              scrollProgress = Math.max(0, Math.min(1, visibleFraction / 0.6));
+              // Reveal starts when the About section top is in the lower half of
+              // the viewport (your first screenshot) and finishes by the time it
+              // reaches the upper area of the viewport (your second screenshot).
+              const start = vh * 0.60; // section top at ~60% down viewport = progress 0
+              const end = vh * 0.10;   // section top at ~10% down viewport = progress 1
+              scrollProgress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
               paint();
               ticking = false;
             });
