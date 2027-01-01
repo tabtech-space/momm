@@ -1294,9 +1294,11 @@
             const visible = Math.max(0, Math.min(rect.height, vh - rect.top) / vh);
             if (visible >= 0.65 && !entry.target.dataset.revealed) {
               entry.target.dataset.revealed = '1';
+              box.classList.add('is-revealed');
               playReveal();
             } else if (visible <= 0 && entry.target.dataset.revealed) {
               delete entry.target.dataset.revealed;
+              box.classList.remove('is-revealed');
               resetReveal();
             }
           }, { threshold: [0, 0.25, 0.5, 0.65, 0.75, 1] });

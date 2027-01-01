@@ -3295,6 +3295,16 @@ h6 {
    The text is always black; the canvas covers each word with a coloured block
    then slides it off once, when the section scrolls into view. */
 
+/* Hide the About text by default; it will reveal once the section comes into view. */
+.home-about-text {
+  opacity: 0;
+  transition: opacity 0.05s linear;
+}
+.home-about-text.is-revealed,
+.home-about-text.is-ready {
+  opacity: 1;
+}
+
 /* Pre-JS gate for the colour-block reveal: text stays hidden from first paint
    until JS wraps its words (the script in <head> adds .about-pending; JS adds
    .is-ready once wrapped). */

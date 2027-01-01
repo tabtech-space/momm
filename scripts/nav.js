@@ -739,6 +739,8 @@
 })();
 
 // Hero Lottie — cat + UFO scene
+// Loads immediately but stays paused; only plays once the loading screen
+// dispatches `momm:enter` (i.e. the user has entered from the loader).
 (function () {
   'use strict';
 
@@ -748,15 +750,30 @@
   fetch(container.getAttribute('data-src'))
     .then(function (response) { return response.json(); })
     .then(function (animationData) {
-      window.lottie.loadAnimation({
+      const anim = window.lottie.loadAnimation({
         container: container,
         renderer: 'svg',
         loop: true,
-        autoplay: true,
+        autoplay: false,
         // Lets the scene fill the full-width box; its height is set in the CSS.
         rendererSettings: { preserveAspectRatio: 'none' },
         animationData: animationData
       });
+
+      function start() {
+        anim.play();
+        document.removeEventListener('momm:enter', start);
+      }
+
+      // If the loading screen is already gone, play right away.
+      if (document.getElementById('momm-loader') &&
+          (document.getElementById('momm-loader').style.display !== 'none' ||
+           !document.body.inert)) {
+        // Wait for the official enter event from the loader.
+        document.addEventListener('momm:enter', start);
+      } else {
+        start();
+      }
     })
     .catch(function () {
       // If the animation cannot load the hero simply shows without it.
