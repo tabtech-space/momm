@@ -998,13 +998,24 @@
 
 
 
-// Pixel button line colour: pick a fresh colour from the site's colour bank
-// on every hover/focus, so the line sweeps in a new colour each time.
+// CTA button face-grid hover: inject the same .edge/.face grid used by the
+// loader's pixel buttons, and pick a fresh colour from the site's bank on every
+// hover/focus so the grid reveals a new colour each time.
 (function () {
   'use strict';
   const BANK = ['#FFD400', '#2EC4FF', '#FF6BFF', '#7BF23A', '#FF8A00'];
+  const selectors = '.pixel-btn, .nav_cta, .footer-cta';
 
-  document.querySelectorAll('.pixel-btn').forEach(function (btn) {
+  document.querySelectorAll(selectors).forEach(function (btn) {
+    if (btn.querySelector('.edge')) return;
+
+    const grid = Array.from({ length: 72 }, function (_, p) {
+      return '<i style="--d:' + ((3 - Math.floor(p / 18)) * 0.06).toFixed(2) + 's"></i>';
+    }).join('');
+
+    btn.classList.add('has-face');
+    btn.insertAdjacentHTML('afterbegin', '<i class="edge" aria-hidden="true"><i class="face">' + grid + '</i></i>');
+
     let last = null;
     function pick() {
       let next = last;

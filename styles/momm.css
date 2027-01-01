@@ -5500,6 +5500,76 @@ body:has(.cs-page) .cs-sidebar {
   .pixel-btn__line { transition: none !important; animation: none !important; }
 }
 
+/* Face-grid hover animation shared by all CTA buttons (matches loader .b buttons). */
+.has-face {
+  position: relative;
+  isolation: isolate;
+}
+
+.has-face .edge,
+.has-face .face {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--step-shape);
+  pointer-events: none;
+}
+
+.has-face .edge {
+  z-index: -2;
+  background: #000000;
+}
+
+.has-face .face {
+  z-index: -1;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(18, 1fr);
+  background: #000000;
+}
+
+.pixel-btn--secondary.has-face .face {
+  inset: 2px;
+  background: #ffffff;
+}
+
+.has-face .face i {
+  margin: 0 -1px -1px 0;
+  background: var(--btn-accent);
+  opacity: 0;
+  transition: opacity 0s var(--d);
+}
+
+.has-face:is(:hover, :focus-visible) .face i {
+  opacity: 1;
+}
+
+.has-face:is(:hover, :focus-visible) {
+  color: #000000;
+}
+
+.pixel-btn--secondary.has-face:is(:hover, :focus-visible) {
+  color: #000000;
+}
+
+.has-face:active {
+  scale: 0.97;
+}
+
+/* Keep nav CTA arrow visible when the button text turns black on hover. */
+.nav_cta.has-face:is(:hover, :focus-visible) svg path {
+  stroke: #000000;
+}
+
+/* Suppress the old line/pseudo animations on buttons that now use the face grid. */
+.pixel-btn.has-face::before,
+.pixel-btn.has-face::after,
+.pixel-btn.has-face .pixel-btn__line,
+.nav_cta.has-face::before,
+.nav_cta.has-face::after,
+.footer-cta.has-face::before,
+.footer-cta.has-face::after {
+  display: none;
+}
+
 .cs-app-tile {
   background-color: #ff8a00;
   height: 620px;
