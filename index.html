@@ -1181,6 +1181,8 @@
           let isVisible = false;
           let ticking = false;
 
+          const section = box.closest('#about') || box;
+
           function measure() {
             width = box.offsetWidth + PAD * 2;
             height = box.offsetHeight + PAD * 2;
@@ -1254,13 +1256,12 @@
             if (!isVisible || ticking) return;
             ticking = true;
             requestAnimationFrame(function () {
-              const rect = box.getBoundingClientRect();
+              const rect = section.getBoundingClientRect();
               const vh = window.innerHeight;
-              // Reveal starts when section top hits 75% viewport, finishes at 25% viewport
-              const start = vh * 0.75;
-              const end = vh * 0.25;
-              const range = start - end;
-              scrollProgress = Math.max(0, Math.min(1, (start - rect.top) / range));
+              // Reveal completes when 60% of the whole section is in the viewport
+              const visible = Math.max(0, Math.min(rect.height, vh - rect.top));
+              const visibleFraction = visible / rect.height;
+              scrollProgress = Math.max(0, Math.min(1, visibleFraction / 0.6));
               paint();
               ticking = false;
             });
@@ -1274,7 +1275,7 @@
           }, { threshold: 0 });
 
           refresh();
-          seen.observe(box);
+          seen.observe(section);
           window.addEventListener('scroll', updateOnScroll, { passive: true });
           window.addEventListener('resize', function () { measure(); updateOnScroll(); });
           document.fonts.ready.then(function () {
