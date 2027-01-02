@@ -4114,6 +4114,493 @@ html.about-pending .home-about-text.is-ready {
 }
 
 /* ==============================
+   FIGMA MOBILE HOMEPAGE
+   ============================== */
+.mobile-home {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .main-wrapper,
+  footer.footer {
+    display: none;
+  }
+
+  .mobile-home {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: #fff;
+    color: #000;
+    overflow: hidden;
+  }
+
+  .nav {
+    min-height: 52px;
+    height: 52px;
+    background: #fff;
+  }
+
+  .nav > .padding-global {
+    padding: 10px 16px;
+  }
+
+  .nav_logo svg {
+    display: block;
+    width: 124px;
+    height: auto;
+  }
+
+  .nav_menu-button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    color: #000;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0;
+    clip-path: none !important;
+  }
+
+  .nav_menu-button .edge {
+    display: none !important;
+  }
+
+  .nav_menu-button-line,
+  .nav_menu-button-line::before,
+  .nav_menu-button-line::after {
+    width: 12px;
+  }
+
+  .mobile-home section {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-home-hero {
+    min-height: 540px;
+    box-sizing: border-box;
+    padding: 64px 16px;
+    border-top: 0.8px solid #000;
+    border-bottom: 0.8px solid #000;
+  }
+
+  .mobile-eyebrow,
+  .mobile-section-label,
+  .mobile-home p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    line-height: 1.32;
+  }
+
+  .mobile-eyebrow {
+    margin: 0 0 16px;
+  }
+
+  .mobile-home-hero h1 {
+    max-width: 358px;
+    margin: 0;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-home-hero h1 em {
+    font-style: italic;
+  }
+
+  .mobile-button-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .mobile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    border: 1px solid #000;
+    border-radius: 24px;
+    color: #000;
+    font: 16px/normal Georgia, "Times New Roman", serif;
+    text-decoration: none;
+  }
+
+  .mobile-pill--dark {
+    color: #fff;
+    background: #000;
+  }
+
+  .mobile-cases {
+    padding: 40px 0;
+  }
+
+  .mobile-cases > p {
+    margin: 0 16px 20px;
+  }
+
+  .mobile-case-track,
+  .mobile-instagram-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    padding: 0 16px;
+  }
+
+  .mobile-case-track {
+    overflow: visible;
+  }
+
+  .mobile-case-card {
+    display: block;
+    flex: 0 0 348px;
+    box-sizing: border-box;
+    padding: 18px 10px 10px;
+    background: #fff200;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .mobile-case-card:nth-child(2) {
+    background: #7bf23a;
+  }
+
+  .mobile-case-card:nth-child(3) {
+    background: #ff9be6;
+  }
+
+  .mobile-case-card img {
+    display: block;
+    width: 100%;
+    height: 354px;
+    object-fit: cover;
+  }
+
+  .mobile-case-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding-top: 8px;
+    border-top: 0.8px solid #000;
+    margin-top: 24px;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .mobile-case-meta span,
+  .mobile-case-meta small {
+    grid-column: 1 / -1;
+  }
+
+  .mobile-case-meta strong {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .mobile-case-meta small {
+    font-size: 16px;
+  }
+
+  .mobile-trusted,
+  .mobile-services {
+    overflow: hidden;
+    border-top: 0.8px solid #000;
+    border-bottom: 0.8px solid #000;
+  }
+
+  .mobile-trusted {
+    padding: 24px 0;
+  }
+
+  .mobile-trusted-track,
+  .mobile-chip-track {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: max-content;
+    padding: 0 16px;
+    animation: mobile-marquee 24s linear infinite;
+  }
+
+  .mobile-trusted-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgb(0 0 0 / 60%);
+    font: 28px/1.32 Arial, sans-serif;
+    white-space: nowrap;
+  }
+
+  .mobile-trusted-track img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .mobile-trusted-track i {
+    width: 1px;
+    height: 28px;
+    background: #000;
+  }
+
+  .mobile-work,
+  .mobile-testimonial,
+  .mobile-about,
+  .mobile-contact,
+  .mobile-instagram {
+    padding: 40px 16px;
+  }
+
+  .mobile-section-label {
+    margin: 0 0 16px;
+  }
+
+  .mobile-work-list {
+    border-top: 0.8px solid #000;
+  }
+
+  .mobile-work-row {
+    display: block;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 0.8px solid #000;
+  }
+
+  .mobile-work-row > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+  }
+
+  .mobile-work-row b {
+    padding: 8px 6px;
+    font: 20px/1.32 Georgia, "Times New Roman", serif;
+    font-weight: 400;
+  }
+
+  .mobile-work-row:nth-child(1) b { background: #7bf23a; }
+  .mobile-work-row:nth-child(2) b { background: #ff6bff; }
+  .mobile-work-row:nth-child(3) b { background: #2ee8ff; }
+  .mobile-work-row:nth-child(4) b { background: #ff9be6; }
+  .mobile-work-row:nth-child(5) b { background: #ffd400; }
+
+  .mobile-work-row span {
+    font: 16px/1.32 Georgia, "Times New Roman", serif;
+  }
+
+  .mobile-work-row img {
+    display: block;
+    width: 100%;
+    height: 216px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .mobile-services {
+    padding: 24px 0;
+  }
+
+  .mobile-chip-track {
+    gap: 8px;
+    animation-duration: 28s;
+  }
+
+  .mobile-chip-track span {
+    padding: 8px 12px;
+    border: 1px solid #000;
+    border-radius: 4px;
+    font: 16px/1 Georgia, "Times New Roman", serif;
+    white-space: nowrap;
+  }
+
+  .mobile-testimonial {
+    border-bottom: 0.8px solid #000;
+  }
+
+  .mobile-testimonial h2,
+  .mobile-contact h2 {
+    margin: 0 0 28px;
+    font: 32px/1.05 Georgia, "Times New Roman", serif;
+    font-weight: 400;
+  }
+
+  .mobile-testimonial-card {
+    min-height: 285px;
+    box-sizing: border-box;
+    padding: 20px;
+    border: 0.8px solid #000;
+  }
+
+  .mobile-testimonial-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    margin-bottom: 28px;
+  }
+
+  .mobile-testimonial-card p {
+    margin: 0 0 32px;
+    font-size: 16px;
+  }
+
+  .mobile-testimonial-card > div,
+  .mobile-contact-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-testimonial-card > div img,
+  .mobile-contact-person img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .mobile-testimonial-card > div span,
+  .mobile-contact-person span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mobile-testimonial-card strong,
+  .mobile-contact-person strong {
+    font: 14px/1.2 Georgia, "Times New Roman", serif;
+  }
+
+  .mobile-testimonial-card small,
+  .mobile-contact-person small {
+    color: rgb(0 0 0 / 60%);
+    font: 12px/1.2 Georgia, "Times New Roman", serif;
+  }
+
+  .mobile-arrow-row {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    padding-top: 20px;
+    font-size: 22px;
+  }
+
+  .mobile-about {
+    border-bottom: 0.8px solid #000;
+  }
+
+  .mobile-about-copy {
+    font: 16px/1.32 Georgia, "Times New Roman", serif;
+  }
+
+  .mobile-about-copy p {
+    margin: 0 0 20px;
+  }
+
+  .mobile-about > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 18px;
+  }
+
+  .mobile-contact {
+    border-bottom: 0.8px solid #000;
+  }
+
+  .mobile-contact h2 {
+    font-size: 24px;
+  }
+
+  .mobile-contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 20px 0 28px;
+  }
+
+  .mobile-contact-links a {
+    color: #000;
+    font: 16px/1.32 Georgia, "Times New Roman", serif;
+  }
+
+  .mobile-calendar {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0.8px solid #000;
+  }
+
+  .mobile-instagram {
+    overflow: hidden;
+  }
+
+  .mobile-instagram > p {
+    margin: 0 0 20px;
+  }
+
+  .mobile-instagram-track {
+    padding: 0;
+  }
+
+  .mobile-instagram-track img {
+    display: block;
+    flex: 0 0 240px;
+    width: 240px;
+    height: 351px;
+    object-fit: cover;
+  }
+
+  @keyframes mobile-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-25%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-trusted-track,
+    .mobile-chip-track {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .mobile-case-card {
+      flex-basis: calc(100vw - 32px);
+    }
+
+    .mobile-case-card img {
+      height: calc((100vw - 52px) * 1.07);
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .nav_menu-button {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    clip-path: none !important;
+  }
+
+  .nav_menu-button .edge {
+    display: none !important;
+  }
+}
+
+/* ==============================
    CASE STUDY (modelled on koto.com/projects/aws)
    Dark page: hero media card, title/meta block, labelled chapters
    (eyebrow -> lead statement -> body -> full-width media), sticky

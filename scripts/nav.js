@@ -22,7 +22,13 @@
   function onAnchorClick(e) {
     const href = this.getAttribute('href');
     if (!href || href.charAt(0) !== '#') return;
-    const target = document.querySelector(href);
+    const mobileTargets = {
+      '#work': '#mobile-work',
+      '#about': '#mobile-about',
+      '#contact': '#mobile-contact'
+    };
+    const targetSelector = window.innerWidth <= 767 ? (mobileTargets[href] || href) : href;
+    const target = document.querySelector(targetSelector);
     if (!target) return;
     e.preventDefault();
     closeMenu();
