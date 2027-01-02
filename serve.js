@@ -10,6 +10,8 @@ const mime = {
   '.jpg': 'image/jpeg',
   '.gif': 'image/gif',
   '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.webp': 'image/webp',
   '.mp3': 'audio/mpeg',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
@@ -17,7 +19,7 @@ const mime = {
 };
 
 const server = http.createServer((req, res) => {
-  const cleanUrl = req.url.split('?')[0];
+  const cleanUrl = decodeURIComponent(req.url.split('?')[0]);
   const filePath = path.join(process.cwd(), cleanUrl === '/' ? 'index.html' : cleanUrl);
   try {
     const data = fs.readFileSync(filePath);

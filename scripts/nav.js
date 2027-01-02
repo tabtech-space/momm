@@ -783,12 +783,9 @@
 
       if (!inLoaderMode || shouldStart) {
         start();
-      } else {
-        // Fallback: if no transition-end fires, play anyway.
-        window.setTimeout(function () {
-          if (anim && anim.isPaused) start();
-        }, 1200);
       }
+      // else: stay paused until momm:transition-end fires — i.e. only play
+      // once the loading screen has finished revealing the site.
     })
     .catch(function () {
       // If the animation cannot load the hero simply shows without it.
@@ -856,6 +853,7 @@
   function hoverSound() {
     // Hover sound: button UI tick (MP3, ~100ms). A new hover stops the
     // previous one so ticks never stack while sweeping links.
+    if (window.__mommSound !== true) return; // respect "enter without sound"
     try {
       if (hoverAudio) {
         hoverAudio.pause();
@@ -876,6 +874,7 @@
   function clickSound() {
     // Click sound: 90s game UI sound (MP3, ~1s). Falls back to the synth
     // big-treasure arpeggio if audio playback is blocked.
+    if (window.__mommSound !== true) return; // respect "enter without sound"
     const synthFallback = function () {
       [659, 784, 988, 1319, 1568].forEach(function (freq, i) {
         tone({ type: 'square', from: freq, dur: 0.1, delay: i * 0.07, vol: 0.55, force: true });
@@ -899,6 +898,7 @@
   function arrowClickSound(el) {
     // Snappy direction-aware blip for the testimonial slider arrows:
     // next slides up, prev slides down.
+    if (window.__mommSound !== true) return; // respect "enter without sound"
     if (el.classList.contains('is-next')) {
       tone({ type: 'square', from: 600, to: 950, dur: 0.08, vol: 0.5, force: true });
     } else {
@@ -978,9 +978,13 @@
   try {
     if (sessionStorage.getItem('momm-stage-clear') === '1') {
       sessionStorage.removeItem('momm-stage-clear');
-      const fanfare = new Audio('assets/sounds/stage-clear.mp3');
-      fanfare.volume = 0.35;
-      fanfare.play().catch(function () { /* autoplay blocked — stay silent */ });
+      // Respect "enter without sound": only play the transition fanfare when
+      // the user has sound turned on (persisted by the loader).
+      if (sessionStorage.getItem('momm-sound') === '1') {
+        const fanfare = new Audio('assets/sounds/stage-clear.mp3');
+        fanfare.volume = 0.35;
+        fanfare.play().catch(function () { /* autoplay blocked — stay silent */ });
+      }
     }
   } catch (e) { /* sessionStorage unavailable */ }
 
@@ -1004,7 +1008,7 @@
 (function () {
   'use strict';
   const BANK = ['#FFD400', '#2EC4FF', '#FF6BFF', '#7BF23A', '#FF8A00'];
-  const selectors = '.pixel-btn, .nav_cta, .footer-cta';
+  const selectors = '.pixel-btn, .nav_cta, .footer-cta, .button, .cs-tool-btn, .testimonial-arrow, .nav_menu-button';
 
   document.querySelectorAll(selectors).forEach(function (btn) {
     if (btn.querySelector('.edge')) return;

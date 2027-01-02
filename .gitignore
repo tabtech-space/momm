@@ -48,3 +48,11 @@ _compare-report/
 *.pyc
 button-check.py
 button-test.mjs
+
+# Case-study raster assets must be deployed
+!assets/case-study/**/*.png
+!assets/case-study/**/*.jpg
+
+# Local QA / archived assets (do not deploy)
+tmp-qa/
+archive/

@@ -1819,7 +1819,6 @@ h6 {
   justify-content: center;
   gap: 0.625rem;
   padding: 0 1.5rem;
-  min-width: 9.5rem;
   min-height: 46px;
   height: 46px;
   font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
@@ -2106,7 +2105,6 @@ h6 {
   justify-content: center;
   gap: 0.625rem;
   padding: 0 1.5rem;
-  min-width: 9.5rem;
   min-height: 46px;
   height: 46px;
   font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
@@ -2427,6 +2425,11 @@ h6 {
   gap: 0.5rem;
   padding: 0.5rem 0 0.125rem;
   border-top: 1px solid #000000;
+}
+
+/* Brand cards that link to case studies are clickable */
+.brand-card[data-case-study] {
+  cursor: pointer;
 }
 
 .brand-card_title {
@@ -4847,6 +4850,13 @@ body:has(.cs-page) .cs-sidebar {
   margin: 0;
 }
 
+/* Deep Impact logo lockup in the case-study sidebar */
+.cs-side-title img {
+  display: block;
+  width: 176px;
+  height: auto;
+}
+
 .cs-side-strapline {
   font-family: "Times New Roman", Georgia, serif;
   font-size: 22px;
@@ -4862,17 +4872,22 @@ body:has(.cs-page) .cs-sidebar {
 .cs-side-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 16px;
   max-width: 272px;
 }
 
 /* Compound selector so it beats the later big .cs-pill rule */
 .cs-pill.cs-side-pill {
-  height: 17px;
-  padding: 0 8px;
-  border-radius: 8px;
-  font-size: 9px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .cs-chapters {
@@ -4994,7 +5009,7 @@ body:has(.cs-page) .cs-sidebar {
 }
 
 .cs-eyebrow {
-  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-family: var(--font-family--primary);
   font-size: 16px;
   line-height: 21.12px;
   margin: 0;
@@ -5016,7 +5031,7 @@ body:has(.cs-page) .cs-sidebar {
 }
 
 .cs-body {
-  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-family: var(--font-family--primary);
   font-size: 16px;
   line-height: 24px;
   color: #4a4a4a;
@@ -5252,6 +5267,7 @@ body:has(.cs-page) .cs-sidebar {
 
 .cs-pixel-canvas {
   display: grid;
+  grid-template-columns: repeat(16, 1fr);
   gap: 2px;
   width: min(560px, 100%);
   touch-action: none;
@@ -5317,7 +5333,6 @@ body:has(.cs-page) .cs-sidebar {
   justify-content: center;
   gap: 0.625rem;
   padding: 0 1.5rem;
-  min-width: 9.5rem;
   min-height: 46px;
   height: 46px;
   font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
@@ -5566,6 +5581,219 @@ body:has(.cs-page) .cs-sidebar {
   display: none;
 }
 
+/* =====================================================================
+   UNIFIED PIXEL BUTTONS
+   Every button now shares the loader #site-bar recipe: 46px tall, 16px
+   text, 24px side padding, 10px label gap, stepped black corners and a
+   colour-grid hover. Icon-only controls become 46px stepped squares.
+   Grouped button pairs use a tight 4px gap, matching #site-bar > div.
+   ===================================================================== */
+
+/* Shared stepped-corner shape (8px steps, same polygon as loader .b). */
+.button,
+.cs-tool-btn,
+.testimonial-arrow,
+.work-lightbox_close,
+.instagram-video-close,
+.instagram-video-play,
+.nav_menu-button {
+  --btn-accent: #7bf23a;
+  --step-shape: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+/* --- Text buttons (.button, .cs-tool-btn) --- */
+.button,
+.cs-tool-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0 1.5rem;
+  height: 46px;
+  min-height: 0;
+  font-family: "mplus-mtype-1", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #ffffff;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: var(--step-shape);
+  transition: color var(--transition--fast), scale 0.15s;
+}
+
+.button:hover {
+  transform: none;
+  background-color: transparent;
+}
+
+.button.is-primary,
+.button.is-secondary,
+.button.is-tertiary {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.button.is-primary:hover,
+.button.is-secondary:hover,
+.button.is-tertiary:hover {
+  background-color: transparent;
+}
+
+/* Secondary / tertiary = white stepped face with black outline. */
+.button.is-secondary,
+.button.is-tertiary {
+  color: #000000;
+}
+
+.button.is-secondary:hover,
+.button.is-tertiary:hover {
+  color: #000000;
+}
+
+/* Size deltas kept for the docs demo (same stepped face). */
+.button.is-small { height: 40px; padding: 0 1.125rem; font-size: 0.875rem; }
+.button.is-large { height: 54px; padding: 0 1.875rem; font-size: 1.125rem; }
+.button.is-icon  { width: 46px; height: 46px; padding: 0; }
+
+/* White face + stepped black outline for the outline variants. */
+.button.is-secondary.has-face .face,
+.button.is-tertiary.has-face .face {
+  inset: 2px;
+  background: #ffffff;
+}
+
+/* --- Icon-only buttons (testimonial arrows) --- */
+.testimonial-arrow {
+  position: relative;
+  isolation: isolate;
+  width: 46px;
+  height: 46px;
+  color: #ffffff;
+  background-color: transparent;
+  clip-path: var(--step-shape);
+  transition: color var(--transition--fast), scale 0.15s;
+}
+
+/* Drop the old red face in favour of the unified .face grid. */
+.testimonial-arrow.has-face::before {
+  display: none;
+}
+
+/* --- Overlay close buttons (absolutely positioned, no face grid) --- */
+.work-lightbox_close,
+.instagram-video-close {
+  width: 46px;
+  height: 46px;
+  color: #ffffff;
+  background-color: #000000;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--step-shape);
+}
+
+.work-lightbox_close:hover,
+.instagram-video-close:hover {
+  background-color: #7bf23a;
+  color: #000000;
+  transform: none;
+}
+
+/* --- Play chip over the instagram video poster --- */
+.instagram-video-play {
+  width: 46px;
+  height: 46px;
+  background-color: #000000;
+  clip-path: var(--step-shape);
+}
+
+.instagram-video-play svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.instagram-video-play svg rect {
+  fill: none;
+}
+
+.instagram-video-play svg path {
+  fill: #ffffff;
+}
+
+/* --- Mobile menu toggle (display gating handled by media queries) --- */
+.nav_menu-button {
+  color: #ffffff;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  width: 46px;
+  height: 46px;
+  clip-path: var(--step-shape);
+}
+
+.nav_menu-button .nav_menu-button-line,
+.nav_menu-button .nav_menu-button-line::before,
+.nav_menu-button .nav_menu-button-line::after {
+  background-color: currentColor;
+}
+
+/* --- Colour swatches: stepped corners + pixel outline, colour preserved --- */
+.cs-tool-swatch {
+  border: 0;
+  clip-path: var(--step-shape);
+  filter: drop-shadow(0 0 0 1.5px #000000);
+}
+
+/* --- Tight 4px pairing between grouped buttons (#site-bar > div) --- */
+.hero-button-group,
+.button-group {
+  gap: 0.25rem;
+}
+
+/* =====================================================================
+   MATCH LOADER #site-bar .b — pin text buttons to the exact recipe:
+   16px Georgia, 24px side padding, 10px label gap. The site's fluid
+   root type would otherwise inflate 1rem to ~27px on wide screens,
+   so these values are set in px to mirror the site-bar buttons.
+   ===================================================================== */
+.pixel-btn,
+.nav_cta,
+.footer-cta,
+.button,
+.cs-tool-btn {
+  font-family: Georgia, Gelasio, "Times New Roman", serif;
+  font-size: 16px;
+  padding: 0 24px;
+  gap: 10px;
+}
+
+/* Size deltas + icon glyphs pinned to px too. */
+.button.is-small { height: 40px; padding: 0 18px; font-size: 14px; }
+.button.is-large { height: 54px; padding: 0 30px; font-size: 18px; }
+
+.pixel-btn svg,
+.nav_cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-button-group,
+.button-group {
+  gap: 4px;
+}
+
 .cs-app-tile {
   background-color: #ff8a00;
   height: 620px;
@@ -5697,4 +5925,350 @@ body:has(.cs-page) .cs-sidebar {
   .cs-app-tile { height: 340px; }
   .cs-next { padding: 32px 4px 48px; }
   .cs-next-left { gap: 20px; }
+}
+
+/* =====================================================================
+   DEEP IMPACT CASE STUDY (di-)
+   Built from Figma frame 8:2 "Frame 118". Text sections are coded live
+   as a label column + body copy column (the "Approach" strip type);
+   visual frames 29/34/37/38/41/42/49/53/54/56/57/58/59/60/62 are the
+   exported JPGs in assets/case-study/deep-impact/, and video frames
+   25/28/55 use the supplied MP4s. Proportions follow Figma (3840 wide):
+   label at 3.2%, copy from 16% at 51.6% width, 64px type (1.7vw).
+   ===================================================================== */
+.di-page {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-family--primary);
+}
+
+/* Slim sticky chapter bar under the site nav */
+.di-chapters {
+  position: sticky;
+  top: 67px;
+  z-index: 900;
+  display: flex;
+  gap: 1.75rem;
+  overflow-x: auto;
+  padding: 0.75rem clamp(1.25rem, 3.2vw, 3rem);
+  background-color: #ffffff;
+  border-bottom: 1px solid #000000;
+  scrollbar-width: none;
+}
+
+.di-chapters::-webkit-scrollbar { display: none; }
+
+.di-chapters a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #8a8a8a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.di-chapters a.is-active { color: #000000; text-decoration: underline; text-underline-offset: 4px; }
+.di-chapters a:hover { color: #000000; }
+
+/* Coded text strip: small label left, copy right */
+.di-strip {
+  font-family: var(--font-family--primary);
+  display: grid;
+  grid-template-columns: clamp(9rem, 13%, 18rem) 1fr;
+  gap: 2rem clamp(2rem, 4vw, 5rem);
+  padding: clamp(3.5rem, 6vw, 6rem) clamp(1.25rem, 3.2vw, 3rem);
+  background-color: #ffffff;
+  scroll-margin-top: 120px;
+}
+
+.di-strip--grey { background-color: #f4f4f4; }
+.di-strip--cream { background-color: #fffdf3; }
+.di-strip--dark { background-color: #000000; color: #ffffff; }
+
+/* Global h2 colour would otherwise override the inherited white on black strips. */
+.di-strip--dark .di-strip-label,
+.di-strip--dark .di-strip-body { color: #ffffff; }
+
+/* Template case-study pages: strip headers inside legacy .cs-section shells
+   (case-study.html) bleed full-width; lead copy column widens to strip width. */
+.cs-section > .di-strip { margin: -8px -8px 0; }
+
+.di-strip .cs-leadbox { max-width: 900px; }
+
+.di-strip-label {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.di-strip-body {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* Towards case study only — Figma text panels (3840-wide board proportions,
+   scaled via cqw against .cs-page--towards). Other case studies keep .di-strip. */
+.cs-page--towards { container-type: inline-size; }
+
+.cs-main--towards .di-strip {
+  --tw-sans: "Switzer", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tw-serif: "Merriweather", Georgia, "Times New Roman", serif;
+  font-family: var(--tw-sans);
+  padding: 3vw 3.125vw;
+  padding: 3.125cqw;
+  color: #ffffff;
+}
+
+/* Overview: label | large body | client/scope/year meta */
+.cs-main--towards .tw-overview {
+  grid-template-columns: 7.5% 48% 21%;
+  gap: 5.25vw;
+  gap: 5.25cqw;
+  align-items: start;
+  min-height: 56.25vw;
+  min-height: 56.25cqw;
+  background-color: #000000;
+  color: #e6e6e6;
+}
+.cs-main--towards .tw-overview .di-strip-label {
+  font-family: var(--tw-sans);
+  font-weight: 400;
+  font-size: 1.667vw;
+  font-size: 1.667cqw;
+  line-height: 1.15;
+  color: #e6e6e6;
+}
+.cs-main--towards .tw-overview-body {
+  font-family: var(--tw-sans);
+  font-size: 3.125vw;
+  font-size: 3.125cqw;
+  line-height: 1.15;
+  letter-spacing: 0;
+  max-width: none;
+  color: #e6e6e6;
+}
+.cs-main--towards .tw-overview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5vw;
+  gap: 3.5cqw;
+  margin: 0;
+  font-family: var(--tw-sans);
+  color: #e6e6e6;
+}
+.cs-main--towards .tw-overview-meta dt {
+  font-size: 1.667vw;
+  font-size: 1.667cqw;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.cs-main--towards .tw-overview-meta dd {
+  margin: 0;
+  font-size: 2.1875vw;
+  font-size: 2.1875cqw;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.cs-main--towards .tw-overview-meta dd.tw-meta-serif { font-family: var(--tw-serif); }
+
+/* Arrow / "01" rows: marker | title over body */
+.cs-main--towards .tw-row {
+  grid-template-columns: 3.57% 60.5%;
+  gap: 10vw;
+  gap: 10cqw;
+  padding: 5.2vw 3.125vw;
+  padding: 5.2cqw 3.125cqw;
+  align-items: start;
+  background-color: #000000;
+}
+.cs-main--towards .tw-layout { border-top: 1px solid #ffffff; }
+.cs-main--towards .tw-index {
+  font-family: var(--tw-serif);
+  font-weight: 500;
+  font-size: 2.1875vw;
+  font-size: 2.1875cqw;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.cs-main--towards .tw-arrow { display: block; width: 100%; height: auto; }
+.cs-main--towards .tw-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.56vw;
+  gap: 1.56cqw;
+  min-width: 0;
+}
+.cs-main--towards .tw-title {
+  margin: 0;
+  font-family: var(--tw-serif);
+  font-weight: 500;
+  font-size: 2.1875vw;
+  font-size: 2.1875cqw;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.cs-main--towards .tw-body {
+  margin: 0;
+  max-width: 54vw;
+  max-width: 54cqw;
+  font-family: var(--tw-sans);
+  font-size: 1.667vw;
+  font-size: 1.667cqw;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+/* Identity / Website: short panel, label left, body in a narrow column */
+.cs-main--towards .tw-labelrow {
+  grid-template-columns: max-content 48%;
+  gap: 3.8vw;
+  gap: 3.8cqw;
+  padding: 3.1vw 3.125vw;
+  padding: 3.1cqw 3.125cqw;
+  align-items: start;
+  min-height: 12.5vw;
+  min-height: 12.5cqw;
+  background-color: #000000;
+}
+.cs-main--towards .tw-labelrow .di-strip-label {
+  font-family: var(--tw-sans);
+  font-weight: 400;
+  font-size: 1.667vw;
+  font-size: 1.667cqw;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.cs-main--towards .tw-labelrow .di-strip-body {
+  font-family: var(--tw-sans);
+  font-size: 1.667vw;
+  font-size: 1.667cqw;
+  line-height: 1.15;
+  letter-spacing: 0;
+  max-width: none;
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .cs-main--towards .tw-overview,
+  .cs-main--towards .tw-row,
+  .cs-main--towards .tw-labelrow { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.5rem 1.25rem; min-height: 0; }
+  .cs-main--towards .tw-arrow { width: 64px; }
+  .cs-main--towards .tw-overview-body { font-size: 1.75rem; }
+  .cs-main--towards .tw-overview .di-strip-label,
+  .cs-main--towards .tw-overview-meta dt,
+  .cs-main--towards .tw-labelrow .di-strip-label,
+  .cs-main--towards .tw-labelrow .di-strip-body,
+  .cs-main--towards .tw-body { font-size: 1.125rem; }
+  .cs-main--towards .tw-overview-meta dd,
+  .cs-main--towards .tw-index,
+  .cs-main--towards .tw-title { font-size: 1.5rem; }
+  .cs-main--towards .tw-body { max-width: none; }
+}
+
+/* Full-bleed visual frames + videos */
+.di-media { margin: 0; scroll-margin-top: 67px; }
+.di-media img { display: block; width: 100%; height: auto; }
+
+.di-video { margin: 0; background-color: #000000; }
+.di-video video { display: block; width: 100%; height: auto; }
+
+/* Frame 41 two-column portrait panels: image (left half of 41.jpg)
+   beside the portrait kinetic film (1920x2160, portrait.mp4). */
+.di-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #ffffff;
+}
+
+.di-split-cell {
+  margin: 0;
+  min-width: 0;
+  aspect-ratio: 1920 / 2160;
+  background-color: #143d6b;
+}
+
+.di-split-cell img,
+.di-split-cell video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 41.jpg is the full 2-panel frame; show its left (runner) panel here. */
+.di-split-cell img { object-position: left center; }
+
+@media (max-width: 767px) {
+  .di-strip { grid-template-columns: 1fr; }
+  .di-strip-label { margin-bottom: -0.5rem; }
+  .di-split { grid-template-columns: 1fr; }
+}
+
+/* ==============================
+   NAZR CASE STUDY — feature card rows
+   ============================== */
+/* Portrait feature cards ("easy to access?", "easy to use? stylish?")
+   rendered as a responsive 3-up grid on the dark band. */
+.nazr-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  background-color: #000000;
+  padding: 0 clamp(1.25rem, 3.2vw, 3rem) clamp(4rem, 7vw, 6rem);
+}
+
+.nazr-feature {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #111111;
+}
+
+.nazr-feature img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 752 / 1184;
+  object-fit: cover;
+}
+
+.nazr-feature figcaption {
+  position: absolute;
+  left: 27px;
+  right: 27px;
+  bottom: 24px;
+  font-family: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.375rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f2eddf;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .nazr-feature-grid { grid-template-columns: 1fr; }
+}
+
+/* ==============================
+   PROJECT LINKS (brand cards & work index as anchors)
+   ============================== */
+/* These entries are real hyperlinks now; keep them looking exactly as before
+   (no link colour / underline leaking into the un-styled number + subtitle). */
+a.brand-card,
+a.brand-card:hover,
+a.brand-card:focus {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.history-detail-row,
+a.history-detail-row:hover,
+a.history-detail-row:focus {
+  color: inherit;
+  text-decoration: none;
 }

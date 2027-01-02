@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MOMM — Case Study</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="styles/momm.css?v=50">
+  <link rel="stylesheet" href="styles/momm.css?v=62">
 
   <script>
     window.MOMM_LOADER = {
@@ -60,8 +60,7 @@
   <div class="cs-page">
     <aside class="cs-sidebar">
       <div>
-        <h1 class="cs-side-title" style="margin: 0;">MOMM</h1>
-        <p class="cs-side-strapline"><span>Money on my mind,</span> play in my hands.</p>
+        <h1 class="cs-side-title" style="margin: 0;"><img src="assets/case-study/momm-wordmark.png" alt="MOMM"></h1>
         <div class="cs-side-pills">
           <span class="cs-pill cs-side-pill" style="background-color: #FFD400;">Brand strategy</span>
           <span class="cs-pill cs-side-pill" style="background-color: #FF6BFF;">Post an Ad</span>
@@ -85,7 +84,7 @@
       </nav>
       <div>
         <p class="cs-avail"><img src="assets/case-study/icon-pixel.svg" alt=""> open for work, dec 26</p>
-        <a href="index.html#contact" class="pixel-btn" style="margin-top: 14px;"><span class="pixel-btn__line" aria-hidden="true"></span>
+        <a href="index.html#contact" class="pixel-btn" style="margin-top: 14px; width: 100%;"><span class="pixel-btn__line" aria-hidden="true"></span>
           Contact us
         </a>
       </div>
@@ -329,6 +328,23 @@
   <script>
     (function () {
       var links = document.querySelectorAll('.cs-chapter');
+      // Smooth-scroll to the section on sidebar chapter click (instead of an anchor jump).
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var hash = link.getAttribute('href');
+          if (!hash || hash.charAt(0) !== '#') return;
+          var target = document.querySelector(hash);
+          if (!target) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (window.mommLenis) {
+            window.mommLenis.scrollTo(target, { offset: -67, duration: 1.4 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+          history.pushState(null, '', hash);
+        });
+      });
       if ('IntersectionObserver' in window) {
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
@@ -441,6 +457,23 @@
           cell.style.backgroundColor = colors[row * COLS + (COLS - 1 - col)] || '';
         });
       });
+    })();
+  </script>
+  <script>
+    // Floating Sound / Play bar: pin the loader site-bar to bottom-left on this page.
+    (function () {
+      function place() {
+        var host = document.getElementById('momm-loader');
+        var bar = host && host.shadowRoot ? host.shadowRoot.querySelector('#site-bar') : null;
+        if (!bar) return false;
+        bar.style.left = '24px'; // matches .cs-sidebar padding-left, aligning with sidebar content
+        bar.style.right = 'auto';
+        return true;
+      }
+      if (!place()) {
+        var iv = setInterval(function () { if (place()) clearInterval(iv); }, 100);
+        setTimeout(function () { clearInterval(iv); }, 3000);
+      }
     })();
   </script>
 </body>

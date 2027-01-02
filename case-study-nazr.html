@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOMM — Nazr Case Study</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="styles/momm.css?v=80">
+
+  <script>
+    window.MOMM_LOADER = {
+      game: true,
+      character: 'Penguin',
+      minSeconds: 5,
+      oncePerSession: true,
+      showBar: true
+    };
+  </script>
+  <script src="scripts/momm-loader.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="nav_layout">
+          <a href="index.html" class="nav_logo" aria-label="Momm home">
+            <svg width="85" height="18" viewBox="0 0 85 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21.1641 17.0273H13.8164V16.1953C14.082 16.1875 14.4219 16.1602 14.8359 16.1133C15.2578 16.0664 15.5469 16 15.7031 15.9141C15.9453 15.7656 16.1211 15.5977 16.2305 15.4102C16.3477 15.2148 16.4062 14.9727 16.4062 14.6836V2.58984H16.2305L10.5586 16.7578H9.97266L4.57031 2.29688H4.41797V12.2227C4.41797 13.1836 4.47656 13.9141 4.59375 14.4141C4.71875 14.9141 4.90625 15.2734 5.15625 15.4922C5.32812 15.6562 5.68359 15.8125 6.22266 15.9609C6.76172 16.1094 7.11328 16.1875 7.27734 16.1953V17.0273H0.5625V16.1953C0.914062 16.1641 1.28125 16.1055 1.66406 16.0195C2.05469 15.9336 2.35547 15.8047 2.56641 15.6328C2.83984 15.4141 3.02734 15.0781 3.12891 14.625C3.23047 14.1719 3.28125 13.4141 3.28125 12.3516V3.84375C3.28125 3.35156 3.22266 2.94922 3.10547 2.63672C2.98828 2.32422 2.82031 2.07031 2.60156 1.875C2.35938 1.66406 2.0625 1.50781 1.71094 1.40625C1.35938 1.30469 1.01172 1.24609 0.667969 1.23047V0.398438H6.33984L11.0977 12.8672L15.1641 2.4375C15.3125 2.05469 15.4375 1.65625 15.5391 1.24219C15.6484 0.820312 15.707 0.539062 15.7148 0.398438H21.1406V1.23047C20.9219 1.23828 20.6406 1.27344 20.2969 1.33594C19.9609 1.39844 19.7148 1.45703 19.5586 1.51172C19.293 1.60547 19.1133 1.76172 19.0195 1.98047C18.9258 2.19922 18.8789 2.4375 18.8789 2.69531V14.6836C18.8789 14.957 18.9258 15.1875 19.0195 15.375C19.1133 15.5625 19.293 15.7266 19.5586 15.8672C19.6992 15.9453 19.9492 16.0195 20.3086 16.0898C20.668 16.1523 20.9531 16.1875 21.1641 16.1953V17.0273Z" fill="black"/>
+            </svg>
+          </a>
+          <nav class="nav_menu-wrap">
+            <button class="nav_menu-button" aria-label="Toggle menu" aria-expanded="false">
+              <span class="nav_menu-button-line"></span>
+            </button>
+            <ul class="nav_menu">
+              <li class="nav_item"><a href="index.html#work" class="nav_link"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">work</span></a></li>
+              <li class="nav_item"><a href="index.html#about" class="nav_link"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">About</span></a></li>
+              <li class="nav_item"><a href="index.html#contact" class="nav_link"><span class="nav_link-indicator" aria-hidden="true"></span><span class="nav_link-text">contact</span></a></li>
+              <li class="nav_item nav_item-meta">
+                <div class="nav_status">
+                  <span class="nav_status-icon" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="5" height="5" fill="black"/><rect x="6" width="5" height="5" fill="black"/><rect y="6" width="5" height="5" fill="black"/><rect x="6" y="6" width="5" height="5" fill="black"/></svg></span>
+                  <span class="nav_status-text">open for work, dec 26</span>
+                </div>
+                <a href="index.html#contact" class="pixel-btn"><span class="pixel-btn__line" aria-hidden="true"></span>Let’s talk</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="nav_right">
+            <div class="nav_status">
+              <span class="nav_status-icon" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="5" height="5" fill="black"/><rect x="6" width="5" height="5" fill="black"/><rect y="6" width="5" height="5" fill="black"/><rect x="6" y="6" width="5" height="5" fill="black"/></svg></span>
+              <span class="nav_status-text">open for work, dec 26</span>
+            </div>
+            <span class="nav_status-divider" aria-hidden="true"><svg width="1" height="36" viewBox="0 0 1 36" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="0.5" y1="36" x2="0.5" stroke="black"/></svg></span>
+            <a href="index.html#contact" class="pixel-btn"><span class="pixel-btn__line" aria-hidden="true"></span>Let’s talk</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cs-page">
+    <aside class="cs-sidebar">
+      <div>
+        <h1 class="cs-side-title" style="margin: 0;">nazr</h1>
+        <div class="cs-side-pills">
+          <span class="cs-pill cs-side-pill" style="background-color: #FF6BFF;">Packaging Design</span>
+          <span class="cs-pill cs-side-pill" style="background-color: #FFD400;">Brand Identity</span>
+          <span class="cs-pill cs-side-pill" style="background-color: #2EC4FF;">Product Design</span>
+        </div>
+      </div>
+      <nav class="cs-chapters" aria-label="Case study contents">
+        <a class="cs-chapter is-active" data-chapter-link="overview" href="#overview">Overview</a>
+        <a class="cs-chapter" data-chapter-link="logo" href="#logo">Logo</a>
+        <a class="cs-chapter" data-chapter-link="identity" href="#identity">Identity</a>
+        <a class="cs-chapter" data-chapter-link="pepper-spray" href="#pepper-spray">Pepper Spray</a>
+        <a class="cs-chapter" data-chapter-link="sip-check" href="#sip-check">Sip Check</a>
+        <a class="cs-chapter" data-chapter-link="packaging" href="#packaging">Packaging</a>
+        <a class="cs-chapter" data-chapter-link="application" href="#application">Application</a>
+      </nav>
+      <div>
+        <p class="cs-avail"><img src="assets/case-study/icon-pixel.svg" alt=""> open for work, dec 26</p>
+        <a href="index.html#contact" class="pixel-btn" style="margin-top: 14px; width: 100%;"><span class="pixel-btn__line" aria-hidden="true"></span>
+          Contact us
+        </a>
+      </div>
+    </aside>
+
+    <main class="cs-main">
+      <!-- Hero film -->
+      <figure class="di-video" style="margin: 0;">
+        <video class="di-autoplay" src="assets/case-study/nazr/hero-new.mp4" autoplay muted loop playsinline preload="auto" aria-label="Nazr brand film"></video>
+      </figure>
+
+      <!-- Overview -->
+      <figure class="di-media" id="overview" data-chapter="overview">
+        <img src="assets/case-study/nazr/277.png" alt="Overview: We built an entire safety ecosystem for women in India, transforming personal protection into empowering daily essentials. By crafting functional, design-forward packaging for their pepper spray and anti-spiking stickers, we merged uncompromising security with modern, approachable aesthetics. Client: NAZR. Scope: Packaging Design. Year: 2026." decoding="async">
+      </figure>
+
+      <!-- Application imagery (duplicate) -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/split-312-322.webp" alt="Nazr application" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Logo -->
+      <section class="di-strip di-strip--dark" id="logo" data-chapter="logo">
+        <h2 class="di-strip-label">Logo</h2>
+        <p class="di-strip-body">The custom wordmark and stylized eye motif dismantle the stigma of personal defense. We utilized an empowering violet and clean typography to shift the perception of these tools from reactive weapons to proactive daily essentials. This intentional aesthetic bridges the gap between security and style, normalizing constant readiness without inducing anxiety.</p>
+      </section>
+
+      <!-- Wordmark / lock-up -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/279-wordmark.webp" alt="Nazr wordmark and owl logo" decoding="async">
+      </figure>
+
+      <!-- Identity -->
+      <section class="di-strip di-strip--dark" id="identity" data-chapter="identity">
+        <h2 class="di-strip-label">The identity</h2>
+        <p class="di-strip-body">The identity system operationalizes vigilance through protective visuals. By pairing an intuitive, watchful eye motif with an empowering violet palette, we transform defense tools into symbols of daily autonomy.</p>
+      </section>
+
+      <!-- Brand film -->
+      <figure class="di-video" style="margin: 0;">
+        <video class="di-autoplay" src="assets/case-study/nazr/Tk3YBrWSWteqYRmvNWe8bAss.mp4.mp4" autoplay muted loop playsinline preload="auto" aria-label="Nazr brand film"></video>
+      </figure>
+
+      <!-- On Me product detail -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/313-image.webp" alt="Nazr On Me spray product detail" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Pepper Spray -->
+      <section class="di-strip di-strip--dark" id="pepper-spray" data-chapter="pepper-spray">
+        <h2 class="di-strip-label">Pepper Spray</h2>
+        <p class="di-strip-body">The form of the On Me spray was driven by immediate accessibility. By incorporating the bag clip loop and a compact, pocket-sized profile, the design was built to stay outside the bag, eliminating the delay of searching for it during an emergency.</p>
+      </section>
+
+      <!-- Pepper spray animation -->
+      <figure class="di-video" style="margin: 0;">
+        <video class="di-autoplay" src="assets/case-study/nazr/nazr-pepper-spray-easy-to-access.webm" autoplay muted loop playsinline preload="auto" aria-label="Nazr On Me spray animation"></video>
+      </figure>
+
+      <!-- Pepper spray easy to use / stylish -->
+      <figure class="di-video" style="margin: 0;">
+        <video class="di-autoplay" src="assets/case-study/nazr/nazr-pepper-spray-easy-to-use-stylish.webm" autoplay muted loop playsinline preload="auto" aria-label="Nazr On Me spray easy to use and stylish animation"></video>
+      </figure>
+
+      <!-- Pepper Spray in use -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/313-image.webp" alt="Nazr On Me spray in use" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Sip Check -->
+      <section class="di-strip di-strip--dark" id="sip-check" data-chapter="sip-check">
+        <h2 class="di-strip-label">Sip Check</h2>
+        <p class="di-strip-body">The design for Sip Check centers on balancing high-stakes security with low-friction use in rushed environments. The core rationale was creating a physical barrier that remains discreet yet visibly authoritative to deter tampering without disrupting the user&rsquo;s experience.</p>
+      </section>
+
+      <!-- Sip Check animation -->
+      <figure class="di-video" style="margin: 0;">
+        <video class="di-autoplay" src="assets/case-study/nazr/nazr-sip-check-easy-to-use.webm" autoplay muted loop playsinline preload="auto" aria-label="Nazr Sip Check animation"></video>
+      </figure>
+
+      <!-- Sip Check follow-up animation -->
+      <figure class="di-video" style="margin: 0;">
+        <video class="di-autoplay" src="assets/case-study/nazr/nazr-sip-check-safety-stylish.webm" autoplay muted loop playsinline preload="auto" aria-label="Nazr Sip Check animation"></video>
+      </figure>
+
+      <!-- Anti-spiking sticker -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/324-antispike.webp" alt="Nazr anti-spiking sticker details" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Scene -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/296-image.webp" alt="Nazr On Me spray scene" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Sip Check closeups -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/split-297-298.webp" alt="Nazr Sip Check closeup mockups" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Box packaging -->
+      <section class="di-strip di-strip--dark" id="packaging" data-chapter="packaging">
+        <h2 class="di-strip-label">Box packaging</h2>
+        <p class="di-strip-body">The holographic packaging transforms the product into an extension of the nightlife experience. The slide-to-access mechanism was engineered to create a deliberate ritual, ensuring the user is mindful of securing their drink before entering a crowd.</p>
+      </section>
+
+      <!-- only one passed every test -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/299-only-one.webp" alt="Nazr only one passed every test" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Selected design -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/309-selected.webp" alt="Nazr selected design" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Sip Check box closeups -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/split-301-302.webp" alt="Nazr Sip Check box closeup mockups" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Application -->
+      <section class="di-strip di-strip--dark" id="application" data-chapter="application">
+        <h2 class="di-strip-label">Application</h2>
+        <p class="di-strip-body">Our application designs extend the safety ecosystem into daily life, ensuring that protective tools become seamless, dignified extensions of a woman&rsquo;s routine.</p>
+      </section>
+
+      <!-- Application imagery -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/split-312-322.webp" alt="Nazr application" loading="lazy" decoding="async">
+      </figure>
+
+      <!-- Closing brand mark -->
+      <figure class="di-media">
+        <img src="assets/case-study/nazr/164-closing.png" alt="Nazr owl logo on pink" loading="lazy" decoding="async">
+      </figure>
+    </main>
+  </div>
+
+  <script>
+    // Play case-study videos only while on screen.
+    (function () {
+      var videos = document.querySelectorAll('.di-autoplay');
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var v = entry.target;
+            if (v.dataset.start && !v.dataset.started) { v.dataset.started = '1'; v.currentTime = parseFloat(v.dataset.start); }
+            v.play().catch(function () {});
+          }
+          else { entry.target.pause(); }
+        });
+      }, { threshold: 0.15 });
+      videos.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
+
+  <div class="page-transition" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="scripts/lenis.js"></script>
+  <script src="scripts/nav.js"></script>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.cs-chapter');
+      // Smooth-scroll to the section on sidebar chapter click (instead of an anchor jump).
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var hash = link.getAttribute('href');
+          if (!hash || hash.charAt(0) !== '#') return;
+          var target = document.querySelector(hash);
+          if (!target) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (window.mommLenis) {
+            window.mommLenis.scrollTo(target, { offset: -67, duration: 1.4 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+          history.pushState(null, '', hash);
+        });
+      });
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('data-chapter-link') === entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('[data-chapter]').forEach(function (s) { observer.observe(s); });
+      }
+    })();
+  </script>
+  <script>
+    // Floating Sound / Play bar: pin the loader site-bar to bottom-left on this page.
+    (function () {
+      function place() {
+        var host = document.getElementById('momm-loader');
+        var bar = host && host.shadowRoot ? host.shadowRoot.querySelector('#site-bar') : null;
+        if (!bar) return false;
+        bar.style.left = '24px'; // matches .cs-sidebar padding-left, aligning with sidebar content
+        bar.style.right = 'auto';
+        return true;
+      }
+      if (!place()) {
+        var iv = setInterval(function () { if (place()) clearInterval(iv); }, 100);
+        setTimeout(function () { clearInterval(iv); }, 3000);
+      }
+    })();
+  </script>
+</body>
+</html>
